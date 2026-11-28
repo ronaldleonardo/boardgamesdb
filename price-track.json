@@ -1,19 +1,19 @@
 {
- "day": 4,
+ "day": 5,
  "cycle": 11,
- "last_updated": "2026-11-27",
+ "last_updated": "2026-11-28",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 5,
+  "day": 6,
   "cycle": 11,
   "games": [
-   "pandemic",
-   "quake",
-   "sequence",
-   "skull-king",
-   "spirit-island"
+   "splendor",
+   "sprawlopolis",
+   "star-realms",
+   "sushi-go",
+   "the-crew"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 5,
+   "cycle": 11,
+   "date": "2026-11-28",
+   "games": [
+    {
+     "slug": "pandemic",
+     "name": "Pandemic",
+     "old_price": 49.99,
+     "new_price": 45.0,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B00A2HD40E (lp_asin confirmed, 4.8 stars): FIRST Firecrawl attempt, buybox $45.00 (buybox_json), In Stock, no ship block. -9.98% vs stored $49.99 -> 2 cents under the 10% line -> keep, no edit. No promo audit needed because no edit is due either way. NOTE: this is the first move off the $49.99 written on cycle 10 day 5 (a real NEW offer from Amazon.com, verified then); $45.00 reads as an ordinary street discount, not an event price, and the standing normalize $49.99 -> $45.00 applies only on the next edit that touches this row. Watch it: one more cent of drift trips the 10% rule."
+    },
+    {
+     "slug": "quake",
+     "name": "Quacks Board Game",
+     "old_price": 39.4,
+     "new_price": 39.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0F4SRMRG9 (lp_asin confirmed, 4.6 stars): FIRST Firecrawl attempt, buybox $39.99 (buybox_json), In Stock, no ship block. +1.50% vs the odd stored $39.40 -> under 10% -> keep, no edit. 8th consecutive cycle at $39.99 vs stored $39.40 (the -1.48% gap never reaches the line), so the divergence is now chronic rather than a price event; normalize $39.40 -> $39.99 only on the next edit that touches this row."
+    },
+    {
+     "slug": "sequence",
+     "name": "Sequence",
+     "old_price": 14.97,
+     "new_price": 14.97,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B00000IVAK (lp_asin confirmed, 4.8 stars, 45,869 ratings): firecrawl failed this attempt, jina route, buybox $14.97 (buybox_json), In Stock, no ship block. Exact match vs stored $14.97 -> keep, no edit. Third consecutive cycle at $14.97, so the row is stable."
+    },
+    {
+     "slug": "skull-king",
+     "name": "Skull King",
+     "old_price": 19.99,
+     "new_price": 15.99,
+     "changed": false,
+     "source": "PROMO, NO EDIT. Amazon /gp/aw/d/B00CK1EJG8 (lp_asin confirmed, 4.9 stars, Amazon's Choice, 3K+ bought in past month): FIRST Firecrawl attempt, buybox $15.99 (buybox_json, offerListingId present, buyingOptionType NEW), In Stock, no ship block. -20.01% vs stored $19.99 would trip the 10% rule, BUT an independent x-no-cache jina render (58,549 chars) shows the PDP's own offer carrying a 'Black Friday Deal' badge (5 hits) with NO_OF_HOURS/NO_OF_MINUTES/NO_OF_SECONDS countdown placeholders (6 hits), '$15.99 with 20 percent savings' (1 hit) and 'List Price: $19.99' (1 hit, exactly the stored value) -> timeboxed event promo, so per policy no edit; stored $19.99 held. Zero 'Limited time deal' / 'Typical price' / 'Deal ends' hits; the savings line sits immediately after the countdown block, so the badge is on this listing rather than a related-item carousel. Same reading and same badge as cycle 10 day 5, so the promo has now run a full week - recheck after Dec 1: if $15.99 outlives the event it becomes a real edit."
+    },
+    {
+     "slug": "spirit-island",
+     "name": "Spirit Island",
+     "old_price": 44.99,
+     "new_price": 44.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B01MUHP51S (4.8 stars): firecrawl failed, jina route, buybox $44.99 (buybox_json), In Stock, no ship block. Exact match vs stored $44.99 -> keep, no edit. asin_confirmed false on this render (no lp_asin guard), but an exact match means no edit is due, so nothing is claimed beyond the read."
+    }
+   ],
+   "note": "Cycle 11 day 5 - first block after Black Friday itself. 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run. HEADLINE: the only reading that crossed the 10% line was skull-king B00CK1EJG8 at $15.99 (-20.01% vs stored $19.99) and it is the SAME timeboxed promo held on cycle 10 day 5: an independent x-no-cache jina render (58,549 chars) shows a 'Black Friday Deal' badge (x5) with NO_OF_HOURS/NO_OF_MINUTES/NO_OF_SECONDS countdown placeholders (x6) immediately followed by '$15.99 with 20 percent savings' against 'List Price: $19.99' - the list price equals stored exactly, so the buybox is the event discount on top of the regular price and stored $19.99 is held. The promo has now survived a full week (Nov 21 -> Nov 28), so the watch item is explicit: recheck after Dec 1 and edit to $15.99 only if it outlives the event. The interesting near-miss is PANDEMIC B00A2HD40E at $45.00 = -9.98% vs the $49.99 written on cycle 10 day 5 (a genuine Amazon.com NEW offer, verified then) - two cents under the line, so no edit, but it is the first move off $49.99 in 3 cycles and one more cent trips the rule; standing normalize $49.99 -> $45.00 on the next edit of that row. Clean holds: sequence $14.97 exact (3rd cycle, asin_confirmed true) and spirit-island $44.99 exact (asin_confirmed false on the jina render, no edit due so nothing is claimed beyond the read). quake $39.99 (+1.50% vs the odd stored $39.40) is the 8th consecutive cycle at $39.99, so that divergence is chronic and harmless - normalize only when the row is edited for another reason. SYSTEM NOTE: firecrawl LAN served 3 of 5 ASINs, with jina fallback clean for sequence and spirit-island; no fetch failures, no OOS, no no-featured-offer renders, no dead ASINs in this block. Carry-forward flags (none of the others in today's block): under-falling-skies B08HGS1QYT unverified 7 cycles (day 7 - decide buy-link), sprawlopolis B0DP3H8S4N unbuyable 9 cycles (day 6 - re-ASIN), azul B0719HFT6H -> B077MZ2MPW and cascadia B08ZLBJ45S -> B093H8RGXX repoints open (day 1), plus the post-event price decisions held through the promo (catan, 7-wonders-duel, love-letter, mysterium, jaipur, just-one, herd-mentality, forbidden-island, codenames, splendor, azul, cascadia) - those become real edits only after the Dec 1 deal end."
+  },
   {
    "day": 4,
    "cycle": 11,
