@@ -1,19 +1,19 @@
 {
- "day": 1,
+ "day": 2,
  "cycle": 12,
- "last_updated": "2026-12-01",
+ "last_updated": "2026-12-02",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 2,
+  "day": 3,
   "cycle": 12,
   "games": [
-   "castle-panic",
-   "catan",
-   "codenames",
-   "final-girl",
-   "forbidden-island"
+   "fox-in-the-forest",
+   "herd-mentality",
+   "horrified",
+   "jaipur",
+   "just-one"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 2,
+   "cycle": 12,
+   "date": "2026-12-02",
+   "games": [
+    {
+     "slug": "castle-panic",
+     "name": "Castle Panic",
+     "old_price": 24.47,
+     "new_price": 34.95,
+     "changed": true,
+     "source": "Amazon /gp/aw/d/B0B3LGW2KH (lp_asin confirmed, 4.8 stars, title 'Fireside Games Castle Panic 2nd Edition'). The Firecrawl mobile render came back with a delivery-location ship block and its ONLY price hit was a savings_line reading $102.90 - that turned out to belong to a related 'Big Box Base Game' row ('$102.90 with 14 percent savings' off $119.95), not this listing, so the parse was unusable. Jina was fetched on the same ASIN: desktop_buybox_group_1 displayPrice $34.95, priceAmount 34.95, offerListingId present, buyingOptionType NEW, 'In Stock', 'Ships from and sold by Amazon.com'. +42.87% vs stored $24.47 -> ABOVE 10% -> data.mjs EDITED 24.47 -> 34.95. Promo audit on the same 169,133-char render: ZERO 'List Price', ZERO 'Typical price', ZERO NO_OF_HOURS/NO_OF_MINUTES countdown, ZERO 'Ends in', ZERO 'Limited time', ZERO percent-savings line on this listing (the single savings hit is the related Big Box row); the 3 'Deal' hits are nav links (Holiday Deals / Today's Deals / Shop Toy Deals). $34.95 is exactly the List Price that showed under the cycle 11 day 2 30%-off offer, so this is that discount ENDING rather than a new promo -> the regular price moves to $34.95 and the edit stands."
+    },
+    {
+     "slug": "catan",
+     "name": "Catan (6th Edition)",
+     "old_price": 39.99,
+     "new_price": 34.98,
+     "changed": true,
+     "source": "Amazon /gp/aw/d/B0DYK1ZH2D (lp_asin confirmed, 4.7 stars, 1,779 ratings, 'In Stock', 'Ships from and sold by Amazon.com', title 'CATAN Board Game (6th Edition)'). Firecrawl failed, jina route: buybox $34.98 (buybox_json), offerListingId present, buyingOptionType NEW = -12.53% vs stored $39.99 -> ABOVE 10% -> data.mjs EDITED 39.99 -> 34.98. Promo audit on the same 156,837-char render: the PDP's own offer reads '$34.98 with 30 percent savings -30%' against 'List Price: $49.99' with NO deal badge, NO NO_OF_HOURS/NO_OF_MINUTES/NO_OF_SECONDS countdown, NO 'Ends in', NO 'Limited time deal', NO 'Typical price'; the 3 'Deal' hits are nav links (Holiday Deals / Today's Deals / Shop Toy Deals) and the second savings hit is the style selector repeating the same 6th-Edition offer. Discount off list with no badge = real street price (same rule as castle-panic 11/2 and horrified 11/3) -> edit stands. This is the post-Cyber-Monday settlement the cycle 11 flags asked for: the $24.98 / 50%-off event price is gone and the regular price landed at $34.98, so neither $49.99 nor $24.98 was copied."
+    },
+    {
+     "slug": "codenames",
+     "name": "Codenames",
+     "old_price": 24.97,
+     "new_price": 24.97,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0FJMQB63N (lp_asin confirmed, 4.8 stars, In Stock): FIRST Firecrawl attempt, buybox $24.97 (buybox_json), exact match vs stored $24.97 -> keep, no edit. The Black Friday promo held at $19.98 (20% off a $24.99 list) has fully expired and the listing is back on the stored street price, which confirms the cycle 11 day 2 hold."
+    },
+    {
+     "slug": "final-girl",
+     "name": "Final Girl",
+     "old_price": 24.75,
+     "new_price": 24.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B09N8R6296 (lp_asin confirmed, 4.8 stars): FIRST Firecrawl attempt, buybox $24.99 (buybox_json, offer present), but the render tripped '[WARN not in stock]' for the SECOND consecutive cycle (cycle 11 day 2 also warned, at $23.99). +0.97% vs stored $24.75 -> under 10% -> no edit either way. Standing normalize $24.75 -> ~$24.99 on the next edit that touches this row. FLAG: two cycles of the not-in-stock warning while the buybox price parses fine - treat it as a real stock problem if it shows a third time."
+    },
+    {
+     "slug": "forbidden-island",
+     "name": "Forbidden Island",
+     "old_price": 20.99,
+     "new_price": 20.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B003D7F4YY (lp_asin confirmed, 4.8 stars, 8,952 ratings, In Stock): firecrawl degraded, jina route, buybox $20.99 (buybox_json), exact match vs stored $20.99 -> keep, no edit. The $17.84 Black Friday promo (15% off a $20.99 typical price that equals stored) has expired and the listing is back to the stored value, which confirms the hold. Third consecutive healthy-buybox cycle, so the old 5-cycle OOS/no-featured-offer problem stays CLEARED."
+    }
+   ],
+   "note": "Cycle 12 day 2 (taken 2026-12-02 06:01-06:0x UTC, i.e. the first block AFTER the Cyber Monday promos expired at 2026-12-01 07:59:59 UTC). 2 price changes -> data.mjs WAS edited, `./node_modules/.bin/astro build` run (106 pages, 3.10s), boardgamesdb restarted (active) and both changes verified live: https://tabletoppicks.com/game/castle-panic serves $34.95 and https://tabletoppicks.com/game/catan serves $34.98 (the remaining $39.99 on the catan page is a Ticket to Ride related-item row). Committed 80e9ae7 and pushed to origin/main. HEADLINE: the event ended and the regular prices settled, and two of them moved past the 10% line. castle-panic B0B3LGW2KH jumped +42.87% to $34.95 off stored $24.47 - it is exactly the List Price the cycle 11 day 2 read showed under the 30%-off offer, with no badge, no countdown and no savings line on the listing, so the discount simply ended. catan B0DYK1ZH2D fell -12.53% to $34.98 off stored $39.99: 30% off a $49.99 list with no badge and no countdown, i.e. the post-Cyber-Monday street price the cycle 11 flags asked for a decision on (neither $49.99 nor the $24.98 promo was copied). Both previous promo holds were validated: codenames went back to exactly $24.97 and forbidden-island back to exactly $20.99, both stored values, after their $19.98 / $17.84 event prices expired. final-girl B09N8R6296 priced $24.99 (+0.97%, no edit due) but warned not-in-stock for the second cycle running - watch it. SYSTEM NOTE (script weakness, worth fixing): on castle-panic the Firecrawl render was ship-blocked and degraded, yet it still yielded a savings_line hit from a RELATED-ITEM row ($102.90 / Big Box Base Game) which the script treated as this listing's price (+320% 'EDIT'). price_fetch.py only falls back to jina when NO price is parsed at all, so a degraded render that scrapes a neighbour's price can pass through as a real reading. Caught by the ship_block warning plus the implausible jump, then re-read on jina. Firecrawl served 3 of 5 ASINs; jina handled catan, forbidden-island and the castle-panic re-read cleanly."
+  },
   {
    "day": 1,
    "cycle": 12,
