@@ -68,7 +68,7 @@ export const games = [
     desc: "The deluxe Sushi Go! with a menu you build before each game. Choose from 20+ card types, keep the same pick-and-pass draft, and play up to 8 people out of one big tin.",
     why: "The upgrade for game nights that run six or more. The menu changes between sessions, so it never plays the same way twice." },
 
-  { slug: "just-one", name: "Just One (2025 Refresh)", category: "party-games", players: "3-7", playtime: 20, age: 8, rating: 7.8, complexity: 1.1, price: 24.00, asin: "B0FB6MQ3WB", images: ["/images/just-one.jpg"], tag: "award-winner",
+  { slug: "just-one", name: "Just One (2025 Refresh)", category: "party-games", players: "3-7", playtime: 20, age: 8, rating: 7.8, complexity: 1.1, price: 16.24, asin: "B0FB6MQ3WB", images: ["/images/just-one.jpg"], tag: "award-winner",
     desc: "A cooperative word association game where everyone helps one player guess a secret word. The catch? If any two players write the same clue, both clues are discarded. Simple, brilliant, and tense.",
     why: "Won Spiel des Jahres 2019 for a reason. Cooperative so nobody gets singled out. Best with 5-7." },
 
