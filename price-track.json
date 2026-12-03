@@ -1,19 +1,19 @@
 {
- "day": 2,
+ "day": 3,
  "cycle": 12,
- "last_updated": "2026-12-02",
+ "last_updated": "2026-12-03",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 3,
+  "day": 4,
   "cycle": 12,
   "games": [
-   "fox-in-the-forest",
-   "herd-mentality",
-   "horrified",
-   "jaipur",
-   "just-one"
+   "kingdomino",
+   "lost-cities",
+   "love-letter",
+   "mysterium",
+   "patchwork"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 3,
+   "cycle": 12,
+   "date": "2026-12-03",
+   "games": [
+    {
+     "slug": "fox-in-the-forest",
+     "name": "Fox in the Forest",
+     "old_price": 15.99,
+     "new_price": 15.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B06XP7ZDH1 (lp_asin confirmed, 4.6 stars): FIRST Firecrawl attempt, buybox $15.99 (buybox_json), In Stock, no ship block. Exact match vs stored $15.99 -> keep, no edit. Back to stored after the 11/26 read of $14.99 (-6.25%, under the line), so the row is stable and no normalize is pending."
+    },
+    {
+     "slug": "herd-mentality",
+     "name": "Herd Mentality",
+     "old_price": 24.99,
+     "new_price": 24.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B093HBBMPT (lp_asin confirmed, 4.7 stars): FIRST Firecrawl attempt, buybox $24.99 (buybox_json), In Stock, no ship block. Exact match vs stored $24.99 -> keep, no edit. The Black Friday promo held on 11/26 ($17.49, 30 percent off a 'Typical price: $24.99' that equals stored, badge + countdown + 'Deal ends') has fully expired and the listing is back on the stored street price, which confirms the hold was correct."
+    },
+    {
+     "slug": "horrified",
+     "name": "Horrified",
+     "old_price": 33.99,
+     "new_price": 33.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07QQHTD4Q (lp_asin confirmed, 4.8 stars, 4,254 ratings): firecrawl render degraded this attempt, jina route, buybox $33.99 (buybox_json), In Stock, no ship block. Exact match vs stored $33.99 -> keep, no edit. Confirms the 11/26 edit (44.89 -> 33.99) landed on the regular price: no promo bounce-back a week later."
+    },
+    {
+     "slug": "jaipur",
+     "name": "Jaipur",
+     "old_price": 26.58,
+     "new_price": 26.58,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07SRMXRZB (lp_asin confirmed, 4.8 stars, 3,463 ratings): firecrawl failed, jina route, buybox $26.58 (buybox_json), In Stock, no ship block. Exact match vs stored $26.58 -> keep, no edit. The Black Friday promo held on 11/26 ($20.99, 22 percent off a $26.99 list, badge + countdown + 'Deal ends') has expired and the price is back to stored, confirming the hold."
+    },
+    {
+     "slug": "just-one",
+     "name": "Just One (2025 Refresh)",
+     "old_price": 24.0,
+     "new_price": 16.24,
+     "changed": true,
+     "source": "Amazon /gp/aw/d/B0FB6MQ3WB (lp_asin confirmed, 4.6 stars): FIRST Firecrawl attempt, buybox $16.24 (buybox_json, buyingOptionType NEW, offerListingId present), In Stock, no ship block, Amazon's Choice, 8K+ bought in past month = -32.33% vs the odd stored $24.00 -> ABOVE 10% -> data.mjs EDITED 24.00 -> 16.24. PROMO AUDIT BEFORE EDITING, two independent renders of the same ASIN: (1) an independent x-no-cache jina render (46,718 chars) reads '$16.24 with 35 percent savings' over 'Typical price: $24.99', and (2) a separate Firecrawl mobile render (9,085 chars, lp_asin=B0FB6MQ3WB confirmed) carries the identical price line '$16.24 with 35 percent savings -35%' over 'Typical price: $24.99Typical price: $24.99$24.99'. Both renders: ZERO 'Deal', ZERO 'Limited time', ZERO 'Black Friday'/'Cyber Monday', ZERO NO_OF_HOURS/NO_OF_MINUTES/NO_OF_SECONDS countdown, ZERO 'Ends in', ZERO 'Deal ends', ZERO 'List Price', ZERO Prime/upsell wording, buyingOptionType NEW with a real offerListingId. Control that makes the absence meaningful: the 11/26 pass on this same ASIN DID render a 'Black Friday Deal' badge + countdown at $18.99 on the same routes, so the badge slot is captured when present. So the event price ($18.99, 24 percent off $24.99) has ENDED and the regular offer settled LOWER than the event price at $16.24 (35 percent off the $24.99 typical price) with no badge and no countdown -> discount off the reference price with no badge = real street-price move (same rule as horrified 11/26 and castle-panic 12/2) -> edit stands. This also supersedes the standing normalize $24.00 -> $24.99: the new level is below the typical price, so nothing is pending on that note any more."
+    }
+   ],
+   "note": "Cycle 12 day 3 (taken 2026-12-03 06:0x UTC, two days after the Cyber Monday promos expired). 1 price change -> data.mjs WAS edited, `./node_modules/.bin/astro build` run (108 pages, 3.02s), boardgamesdb restarted (active) and the change verified live: http://127.0.0.1:8083/game/just-one serves $16.24 and $24.00 is gone (the remaining $24.99 on the page is the typical/list reference and $24.97 is a related-item row). Committed e64d0a3 and pushed to origin/main. HEADLINE: essentially the settling run. Four of five rows came back to their stored values EXACTLY, which retroactively validates three promo holds and one earlier edit: herd-mentality $24.99 (its 11/26 $17.49 Black Friday promo expired), jaipur $26.58 (its 11/26 $20.99 promo expired), fox-in-the-forest $15.99 (back to stored from the -6.25% $14.99 near-miss), and horrified $33.99 (no promo bounce-back a week after the 11/26 edit from $44.89). The one real move is JUST ONE B0FB6MQ3WB at $16.24 = -32.33% vs the odd stored $24.00: the Black Friday promo at $18.99 that was held on 11/26 has ended, and instead of returning to $24.99 the offer settled BELOW the event price at 35 percent off the $24.99 typical price, with zero badge, zero countdown, zero 'Deal ends', buyingOptionType NEW and a real offerListingId on two independent renders (jina 46,718 chars and a fresh Firecrawl render 9,085 chars with lp_asin confirmed). Discount off the reference price with no badge = street price move, so the edit stands and the old normalize note ($24.00 -> $24.99) is now moot. SYSTEM NOTE: firecrawl LAN served 3 of 5 ASINs on the first attempt (fox-in-the-forest, herd-mentality, just-one); horrified and jaipur fell back to jina cleanly. No fetch failures, no ship blocks, no dead ASINs, no no-featured-offer renders in this block, and the whole 5-ASIN pass finished in about 3 minutes. CARRY-FORWARD FLAGS: under-falling-skies B08HGS1QYT unverified 7 cycles (buy-link decision overdue), sprawlopolis B0DP3H8S4N only buyable at 2.5x list (re-ASIN), castle-combo B0DHWGS11S went buybox-less on 12/1 (recheck day 1 next cycle), azul B0719HFT6H -> B077MZ2MPW and cascadia B08ZLBJ45S -> B093H8RGXX repoints still open, splendor B00IZEUFIA post-event regular price undecided, the-crew B084GP7X3P watch past Dec 1, 7-wonders-duel B014DMSTXK post-event decision (day 1 of cycle 13), final-girl B09N8R6296 stock warning (3rd strike would make it a real stock problem)."
+  },
   {
    "day": 2,
    "cycle": 12,
