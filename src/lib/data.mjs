@@ -189,11 +189,14 @@ export const games = [
   { slug: "splendor-duel", name: "Splendor Duel", category: "two-player", players: "2", playtime: 30, age: 10, rating: 7.7, complexity: 2.0, price: 32.99, asin: "B0BF57RNPC", images: [], tag: "best-seller",
     desc: "The two-player rebuild of Splendor, remade from the ground up by Marc Andre and Bruno Cathala. Same gems and engine-building core, tighter board, and three separate ways to win instead of one.",
     why: "Fixes the thing the base game does worst: two-player Splendor has no tension. This one has plenty." },
+  { slug: "hive-pocket", name: "Hive Pocket", category: "two-player", players: "2", playtime: 20, age: 9, rating: 7.5, complexity: 1.9, price: 27.85, asin: "B0079L0EKY", images: [], tag: "budget",
+    desc: "A boardless abstract game made of chunky insect tiles. Ants circle the hive, beetles climb, spiders jump three spaces, and the first queen surrounded loses. Waterproof tiles, no board, fits in a jacket pocket.",
+    why: "The best travel game I own. No board, no cards, and the tiles survive a beach bag." },
 
   // === CARD GAMES ===
-  { slug: "love-letter", name: "Love Letter", category: "card-games", players: "2-4", playtime: 20, age: 10, rating: 7.4, complexity: 1.2, price: 12.99, asin: "B0F2J8DVHH", images: ["/images/love-letter.jpg"], tag: "budget",
+  { slug: "love-letter", name: "Love Letter", category: "card-games", players: "2-4", playtime: 20, age: 10, rating: 7.4, complexity: 1.2, price: 15.99, asin: "B0F2J8DVHH", images: ["/images/love-letter.jpg"], tag: "budget",
     desc: "A deduction game of risk and luck with only 16 cards. Deliver a love letter to the princess while eliminating rival suitors. Tiny box, huge fun.",
-    why: "16 cards. $13. 20 minutes. The best game-per-dollar ratio in board gaming." },
+    why: "16 cards. $16. 20 minutes. The best game-per-dollar ratio in board gaming." },
   { slug: "the-crew", name: "The Crew: The Quest for Planet Nine", category: "card-games", players: "2-5", playtime: 20, age: 10, rating: 7.8, complexity: 2.0, price: 14.95, asin: "B084GP7X3P", images: ["/images/the-crew.jpg", "/images/the-crew-2.jpg", "/images/the-crew-3.jpg", "/images/the-crew-4.jpg"], tag: "award-winner",
     desc: "A cooperative trick-taking game set in space. Each mission has unique objectives, you must communicate without talking and win the right tricks together.",
     why: "The game that redefined trick-taking. Co-op, campaign-based, and incredibly clever." },
