@@ -1,19 +1,19 @@
 {
- "day": 3,
+ "day": 4,
  "cycle": 12,
- "last_updated": "2026-12-03",
+ "last_updated": "2026-12-04",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 4,
+  "day": 5,
   "cycle": 12,
   "games": [
-   "kingdomino",
-   "lost-cities",
-   "love-letter",
-   "mysterium",
-   "patchwork"
+   "pandemic",
+   "quake",
+   "sequence",
+   "skull-king",
+   "spirit-island"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 4,
+   "cycle": 12,
+   "date": "2026-12-04",
+   "games": [
+    {
+     "slug": "kingdomino",
+     "name": "Kingdomino",
+     "old_price": 19.99,
+     "new_price": 19.95,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B01N3A4070 (lp_asin confirmed, 4.8 stars): FIRST Firecrawl attempt, buybox $19.95 (buybox_json), In Stock, no ship block. -0.20% vs stored $19.99 -> under 10% -> keep, no edit. Third consecutive block reading $19.95, so the row is stable and the old no-featured-offer flag stays CLEARED."
+    },
+    {
+     "slug": "lost-cities",
+     "name": "Lost Cities",
+     "old_price": 20.38,
+     "new_price": 20.98,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07KLWPHFF (lp_asin confirmed, 4.8 stars): FIRST Firecrawl attempt, buybox $20.98 (buybox_json, so a featured offer does exist), no ship block, BUT the render tripped '[WARN not in stock]' for the SECOND consecutive block (cycle 11 day 4 also warned, same $20.98). +2.94% vs stored $20.38 -> under 10% -> keep, no edit whatever the stock state. FLAG: a healthy buybox plus a repeated stock warning still reads as the usual 'only N left' mobile false negative, but a third strike makes it a real stock problem. Normalize $20.38 -> $20.98 only on the next edit that touches this row."
+    },
+    {
+     "slug": "love-letter",
+     "name": "Love Letter",
+     "old_price": 15.99,
+     "new_price": 15.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0F2J8DVHH (4.6 stars): firecrawl failed this attempt, jina route, buybox $15.99 (buybox_json, desktop_buybox_group_1), In Stock, no ship block. Exact match vs stored $15.99 -> keep, no edit. asin_confirmed false on the jina render (no lp_asin guard), but no edit is due either way so nothing is claimed beyond the read. Context: the Black Friday promo held on cycle 11 day 4 ($10.99, 31 percent savings off a $15.99 List Price with badge + countdown) has fully expired and the listing settled back at exactly the $15.99 list, i.e. the stored value, so the hold was correct."
+    },
+    {
+     "slug": "mysterium",
+     "name": "Mysterium",
+     "old_price": 47.99,
+     "new_price": 42.49,
+     "changed": true,
+     "source": "Amazon /gp/aw/d/B0F4YNPYQM: firecrawl failed on the pricing pass, jina route priced it at $42.49 (desktop_buybox_group_1, In Stock x3, 4.7 stars, no ship block) = -11.46% vs stored $47.99 -> ABOVE 10% -> PROMO AUDIT BEFORE EDITING, and the asin_confirmed guard was false on that jina render, so a fresh Firecrawl render was pulled specifically for the guard: it carries lp_asin=B0F4YNPYQM via the Asmodee brand-store link, mobile_buybox_group_1 displayPrice $42.49, priceAmount 42.49, In Stock x2, title 'Mysterium Board Game (2025 Refresh)' -> guard satisfied and price corroborated on two independent routes. Promo audit on BOTH renders: '$42.49 with 15 percent savings -15%' against 'List Price: $49.99', ZERO 'Limited time', ZERO 'Deal ends', ZERO NO_OF_HOURS/NO_OF_MINUTES countdown, ZERO 'Ends in', ZERO 'Black Friday', ZERO 'Cyber Monday', ZERO 'Typical price'. Control that makes the absence meaningful: the SAME ASIN rendered a 'Black Friday Deal' badge + countdown at $39.99 on cycle 11 day 4, so the badge slot is captured when present. So the event price has ended and the regular offer settled at $42.49 = 15% off the same $49.99 list with no badge -> discount off list with no badge = real street-price move (same rule as catan 12/2 and horrified 11/26) -> data.mjs EDITED 47.99 -> 42.49. Neither the event price $39.99 nor the $49.99 list was copied."
+    },
+    {
+     "slug": "patchwork",
+     "name": "Patchwork",
+     "old_price": 29.85,
+     "new_price": 29.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0FPXTLZ21 (4.8 stars): firecrawl failed, jina route, buybox $29.99 (desktop_buybox_group_1), In Stock, no ship block. +0.47% vs the odd stored $29.85 -> under 10% -> keep, no edit. asin_confirmed false on the jina render (no lp_asin guard); no edit is due, so nothing is claimed beyond the read. Second consecutive block pricing at $29.99 against stored $29.85, so the divergence is chronic and harmless - normalize $29.85 -> $29.99 only on the next edit that touches this row."
+    }
+   ],
+   "note": "Cycle 12 day 4 (taken 2026-12-04 06:00-06:05 UTC). 1 price change -> data.mjs WAS edited, `./node_modules/.bin/astro build` run (108 pages, 2.59s), boardgamesdb restarted (active) and the change verified live: http://127.0.0.1:8083/game/mysterium serves $42.49 and $47.99 is gone (the remaining $49.99 is the list reference). Committed e653bf6 and pushed to origin/main. HEADLINE: the one real move is MYSTERIUM B0F4YNPYQM at $42.49 = -11.46% vs stored $47.99, and it completes the post-Black-Friday arc that started on cycle 11 day 4, when $39.99 was held as a 'Black Friday Deal' (20 percent off a $49.99 list, badge + countdown). The event ended and the offer settled at $42.49 = 15 percent off the same $49.99 list, with zero badge, zero countdown, zero 'Deal ends' and zero 'Limited time' on two independent renders (jina 50,079 chars and a fresh Firecrawl render 17,211 chars), so neither the event price $39.99 nor the list $49.99 was copied. IMPORTANT GUARD NOTE: the pricing pass returned asin_confirmed FALSE for mysterium (jina renders carry no lp_asin), so the price was NOT taken at face value - a second Firecrawl render was pulled specifically to satisfy the guard and it carries lp_asin=B0F4YNPYQM plus the identical $42.49 buybox, which is what made the edit legitimate. Without that second render this row would have been held at $47.99 and flagged, exactly as splendor was on cycle 11 day 6. Clean holds: kingdomino $19.95 (-0.20%, third consecutive block, asin_confirmed true) and patchwork $29.99 (+0.47%, under the line, no lp_asin guard but no edit due). love-letter $15.99 is an exact match and is itself the proof that the cycle 11 day 4 Black Friday promo at $10.99 has expired and the listing returned to list. LOST-CITIES B07KLWPHFF is the one watch item: $20.98 (+2.94%, featuring a real buybox) but a '[WARN not in stock]' for the second consecutive block - a third strike makes it a real stock problem. SYSTEM NOTE: Firecrawl served only kingdomino and lost-cities on the pricing pass; love-letter, mysterium and patchwork fell back to jina cleanly, and the one guard gap (mysterium) was closed with a targeted Firecrawl re-render in about 20 seconds. No fetch failures, no ship blocks, no dead ASINs, no no-featured-offer renders in this block. CARRY-FORWARD FLAGS: under-falling-skies B08HGS1QYT unverified 7 cycles (buy-link decision overdue), sprawlopolis B0DP3H8S4N only buyable at 2.5x list (re-ASIN), castle-combo B0DHWGS11S went buybox-less on 12/1 (recheck), azul B0719HFT6H -> B077MZ2MPW and cascadia B08ZLBJ45S -> B093H8RGXX repoints still open, splendor B00IZEUFIA post-event regular price undecided, the-crew B084GP7X3P watch past Dec 1, 7-wonders-duel B014DMSTXK post-event decision (cycle 13 day 1), final-girl B09N8R6296 stock warning, lost-cities B07KLWPHFF stock warning (2nd)."
+  },
   {
    "day": 3,
    "cycle": 12,
