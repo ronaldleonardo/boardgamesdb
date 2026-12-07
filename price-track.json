@@ -1,20 +1,19 @@
 {
- "day": 6,
+ "day": 7,
  "cycle": 12,
- "last_updated": "2026-12-06",
+ "last_updated": "2026-12-07",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 7,
-  "cycle": 12,
+  "day": 1,
+  "cycle": 13,
   "games": [
-   "ticket-to-ride",
-   "under-falling-skies",
-   "uno",
-   "wavelength",
-   "wingspan",
-   "wingspan-solo"
+   "7-wonders-duel",
+   "azul",
+   "blank-slate",
+   "cascadia",
+   "castle-combo"
   ]
  },
  "schedule": {
@@ -70,6 +69,62 @@
   ]
  },
  "log": [
+  {
+   "day": 7,
+   "cycle": 12,
+   "date": "2026-12-07",
+   "games": [
+    {
+     "slug": "ticket-to-ride",
+     "name": "Ticket to Ride (2025 Refresh)",
+     "old_price": 39.99,
+     "new_price": 38.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0F8PKN4B7 (lp_asin confirmed via brand link, 4.8 stars, 907 ratings): FIRST Firecrawl attempt, buybox $38.99 (buybox_json), In Stock, no ship block, promo_price false. -2.50% vs stored $39.99 -> under the 10% line -> keep, no edit. This CLOSES the Cyber Monday watch item: the $24.98 'Cyber Monday Deal' held on cycle 10-11 day 7 (38 percent savings off a $39.99 List Price, badge + NO_OF_HOURS countdown, deal ends 1796111999000 = 2026-12-01 07:59:59 UTC) has expired and the regular offer is back at $38.99, i.e. $1.00 under the $39.99 list, so the promo hold was correct and neither $24.98 nor $39.99 is written. The re-read also re-validated the price through jina (US egress, same $38.99), so the row is verified on two routes."
+    },
+    {
+     "slug": "under-falling-skies",
+     "name": "Under Falling Skies",
+     "old_price": 29.99,
+     "new_price": 29.99,
+     "changed": false,
+     "source": "UNVERIFIED, 8th CONSECUTIVE CYCLE - decision item now badly overdue. Firecrawl /gp/aw/d/B08HGS1QYT (9,262 chars, lp_asin=B08HGS1QYT x4, 4.6 stars, right PDP): no price parsed, zero In Stock, zero displayPrice, and the page body reads 'Currently unavailable. We don't know when or if this item will be back in stock.' Independent x-no-cache jina render (131,062 chars, US egress 'Delivering to The Dalles 97058'): '## Price  No featured offers available' + 'Currently unavailable' x2 + ZERO In Stock, ZERO 'left in stock', ZERO displayPrice, ZERO offerListingId, ZERO 'percent savings', ZERO 'List Price'. Every dollar amount belongs to recommendation carousels. Nothing valid to read -> stored $29.99 held, NOT edited, NOT carried forward as confirmed. PDP still resolves to the right product, so this is not a dead ASIN - the open decision is the buy link: price it from a live non-Amazon offer or drop the Amazon buy link entirely."
+    },
+    {
+     "slug": "uno",
+     "name": "Uno",
+     "old_price": 11.82,
+     "new_price": 11.82,
+     "changed": false,
+     "source": "NO EDIT, and the pricing pass reading was REJECTED. Firecrawl first render priced B07P6MZPK3 at $17.00 (mobile_buybox_group_1, +43.82% vs stored $11.82, action would have been EDIT, lp_asin confirmed twice, 4.8 stars) - but that render is a container-type variant page carrying 'Deliver to Singapore', 'Delivery January 24 - 26', seller 'Dacar Direct' (third-party, 'Ships from Amazon'), i.e. the same foreign-egress trap as the-crew on 12/06: an international third-party offer, not the US buybox. Independent x-no-cache jina render of the same ASIN (49,502 chars, Title 'Mattel Games UNO Card Game, Ages 7+, 2-10 Players ... (Amazon Exclusive)', Final URL gp/aw/d/B07P6MZPK3?th=1, lp_asin=B07P6MZPK3): desktop_buybox_group_1 displayPrice $11.64, priceAmount 11.64, buyingOptionType NEW, offerListingId present, 'In Stock', 'Ships from and sold by Amazon.com', 'FREE delivery Sunday, December 13', and ZERO 'List Price', ZERO 'Typical price', ZERO 'percent savings', ZERO deal badge, ZERO countdown -> plain Amazon-sold street offer at $11.64 = -1.52% vs stored $11.82 -> under 10% -> no edit. 7th consecutive cycle inside the $11.5-11.8 band."
+    },
+    {
+     "slug": "wavelength",
+     "name": "Wavelength",
+     "old_price": 32.0,
+     "new_price": 34.94,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07T446163 (lp_asin confirmed, 4.8 stars): FIRST Firecrawl attempt, buybox $34.94 (buybox_json), In Stock, no ship block, promo_price false. +9.19% vs stored $32.00 -> 0.81 points under the 10% line -> keep, no edit. Third consecutive read at the same level ($34.99 cycle 10 day 7, $34.94 cycle 11 day 7, $34.94 now), so the divergence is chronic and the stored $32.00 is the stale side: standing normalize $32.00 -> $34.94 applies only on the next edit that touches this row."
+    },
+    {
+     "slug": "wingspan",
+     "name": "Wingspan",
+     "old_price": 55.0,
+     "new_price": 55.0,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07YQ641NQ (lp_asin confirmed, 4.8 stars): FIRST Firecrawl attempt, buybox $55.00 (buybox_json), In Stock, no ship block, promo_price false. Exact match vs stored $55.00 -> keep, no edit. Third consecutive exact block, row stable."
+    },
+    {
+     "slug": "wingspan-solo",
+     "name": "Wingspan (Solo Mode)",
+     "old_price": 55.0,
+     "new_price": 55.0,
+     "changed": false,
+     "source": "Same product/ASIN as wingspan (B07YQ641NQ) -> $55.00 carried over from the verified wingspan read above. No separate listing. Keep."
+    }
+   ],
+   "note": "Cycle 12 day 7 - FINAL day of cycle 12 (taken 2026-12-07 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; git status verified clean apart from the run artifact. HEADLINE: the settling run confirms the last promo hold and catches one false EDIT. ticket-to-ride B0F8PKN4B7 read $38.99 (-2.50% vs stored $39.99) with no badge and no countdown: the $24.98 Cyber Monday Deal held on cycles 10-11 day 7 has expired and the regular offer is back $1.00 under list, so the hold was right and no edit is due. UNO B07P6MZPK3 is the catch of the run: the Firecrawl pass reported $17.00 (+43.82%, action EDIT, lp_asin confirmed) but that render resolved to 'Deliver to Singapore' with 'Delivery January 24 - 26' and third-party seller 'Dacar Direct' - the SAME foreign-egress class as the-crew on 12/06 - while the real US buybox on jina is $11.64, Amazon-sold, 'Ships from and sold by Amazon.com', In Stock, free US delivery Dec 13, zero discount line and zero badge = -1.52% -> no edit, stored $11.82 held. That is the 2nd consecutive cycle where a Singapore render would have written a wrong price, so price_fetch.py was PATCHED this run: parse() now sets delivery_non_us when the 'Deliver(ing) to' target carries no 5-digit US ZIP, needs_jina treats it like a ship block (fresh jina re-read before the price is trusted), and the summary line prints '[WARN non-US delivery location]'. Regression-tested on the same two ASINs: uno now auto-routes to jina and reports $11.64 skip instead of the $17.00 EDIT, ticket-to-ride reports $38.99 skip on both routes. UNDER-FALLING-SKIES B08HGS1QYT is UNVERIFIED for the 8th consecutive cycle - 'Currently unavailable. We don't know when or if this item will be back in stock' + 'No featured offers available' on both firecrawl and a US-egress jina render (The Dalles 97058) on a PDP that still resolves to the right ASIN (lp_asin x4) -> held at $29.99, nothing invented, nothing carried forward as confirmed; the buy-link decision is now two months old and is the top manual item. wavelength $34.94 (+9.19%) is the 3rd consecutive read at that level, still under the line (normalize only on the next edit). Clean exact holds: wingspan $55.00 (asin_confirmed true) with wingspan-solo carried from the same ASIN. CYCLE 12 SUMMARY: 6 price edits across 36 rows (catan 39.99->34.98 and castle-panic 24.47->34.95 on 12/02, just-one 24.00->16.24 on 12/03, mysterium 47.99->42.49 on 12/04, pandemic 49.99->35.56 on 12/05, splendor 31.99->22.39 on 12/06), zero edits on 12/01 and 12/07. CARRY-FORWARD FLAGS for cycle 13 day 1 (7-wonders-duel, azul, blank-slate, cascadia, castle-combo): azul primary B0719HFT6H dead 12+ cycles -> repoint to B077MZ2MPW, cascadia primary B08ZLBJ45S dead 12+ cycles -> repoint to B093H8RGXX ($37.05, normalize 39.99->37.05 on next edit), castle-combo B0DHWGS11S buybox-less on 12/01 -> recheck, 7-wonders-duel B014DMSTXK promo decision after the $25.99 Cyber Monday offer expired. Also open: sprawlopolis B0DP3H8S4N third-party-only $32.95 (re-ASIN / Button Shy direct), lost-cities B07KLWPHFF stock warning (2 strikes), final-girl B09N8R6296 stock warning (2 cycles), quake $39.40 -> $39.99 normalize, under-falling-skies buy-link decision."
+  },
   {
    "day": 6,
    "cycle": 12,
