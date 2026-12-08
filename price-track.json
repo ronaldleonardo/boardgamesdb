@@ -1,19 +1,19 @@
 {
- "day": 7,
- "cycle": 12,
- "last_updated": "2026-12-07",
+ "day": 1,
+ "cycle": 13,
+ "last_updated": "2026-12-08",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 1,
+  "day": 2,
   "cycle": 13,
   "games": [
-   "7-wonders-duel",
-   "azul",
-   "blank-slate",
-   "cascadia",
-   "castle-combo"
+   "castle-panic",
+   "catan",
+   "codenames",
+   "final-girl",
+   "forbidden-island"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 1,
+   "cycle": 13,
+   "date": "2026-12-08",
+   "games": [
+    {
+     "slug": "7-wonders-duel",
+     "name": "7 Wonders Duel",
+     "old_price": 29.99,
+     "new_price": 29.59,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B014DMSTXK (4.8 stars): firecrawl pass failed, jina route, buybox $29.59 (buybox_json), In Stock, no ship block, asin_confirmed TRUE via final_url. -1.33% vs stored $29.99 -> under the 10% line -> keep, no edit. THIS CLOSES THE CYCLE 12 DAY 1 WATCH ITEM: the $25.99 Cyber Monday promo (countdown to 2026-12-01 07:59:59 UTC, 26 percent off a $34.99 list) has expired and the regular offer settled at $29.59, i.e. just above the stored street price, so the hold was correct and neither $25.99 nor $34.99 is written."
+    },
+    {
+     "slug": "azul",
+     "name": "Azul",
+     "old_price": 31.99,
+     "new_price": 31.99,
+     "changed": false,
+     "source": "Priced off the standing alternate B077MZ2MPW (primary B0719HFT6H NOT re-tested this run, still the 12th consecutive dead cycle): jina route, buybox $31.99 (buybox_json), In Stock, no ship block, promo_price false, 4.8 stars. Exact match vs stored $31.99 -> +0.00% -> no edit. asin_confirmed FALSE on this render (no lp_asin, no Final URL), but no edit is due so nothing is claimed beyond the exact-match read. Context that makes this the useful number of the row: cycle 12 day 1 read $24.99 (38 percent off a $39.99 list, unguarded) and that discount has now fully unwound to exactly the stored $31.99, which retroactively confirms the hold. REPOINT FLAG STILL OPEN: data.mjs asin B0719HFT6H -> B077MZ2MPW, needs a render that carries both a buybox and lp_asin before it is written."
+    },
+    {
+     "slug": "blank-slate",
+     "name": "Blank Slate",
+     "old_price": 22.69,
+     "new_price": 24.97,
+     "changed": true,
+     "source": "Amazon /gp/aw/d/B07G2VHPRW. Pricing pass: the Firecrawl render was degraded and ship-blocked (12,904 chars, zero price strings, 'cannot be shipped to your selected delivery location') but it carried lp_asin=B07G2VHPRW, confirming the right PDP. The priced reads came from jina: buybox_json displayPrice $24.97 with a real offerListingId, In Stock x4, 'Ships from and sold by Amazon.com', asin_confirmed TRUE via final_url, no ship block. +10.05% vs stored $22.69 -> at or above the 10% line -> EDIT. PROMO AUDIT BEFORE EDITING, two independent renders: (1) the pricing-pass jina render (43,457 chars) and (2) a second independent probe render of the same ASIN post-edit, both showing the identical $24.97 buybox with ZERO 'Limited time deal', ZERO 'Deal ends', ZERO 'Ends in', ZERO 'Typical price', ZERO 'List Price', ZERO 'percent savings', ZERO NO_OF_HOURS/NO_OF_MINUTES countdown, ZERO coupon, and no non-US delivery target. A plain Amazon-sold offer at $24.97 with no reference price and no badge is the regular street price, i.e. the old $22.69 was itself a discount that has ended, so data.mjs EDITED 22.69 -> 24.97. Also checked the delivery-egress class introduced on 12/06-12/07: no 'Deliver to <country>' string, so this is not a foreign-egress price."
+    },
+    {
+     "slug": "cascadia",
+     "name": "Cascadia",
+     "old_price": 39.99,
+     "new_price": 37.05,
+     "changed": false,
+     "source": "Priced off the long-standing alternate B093H8RGXX (primary B08ZLBJ45S NOT re-tested this run, 12th consecutive dead cycle). Jina route, buybox $37.05 (buybox_json), In Stock, no ship block, asin_confirmed TRUE via brand lp_asin, 4.9 stars, 2,332 ratings. -7.35% vs stored $39.99 -> under the 10% line -> keep, no edit. THIRD consecutive read at exactly $37.05, so the level is stable and the standing normalize $39.99 -> $37.05 still applies only on the next edit that touches this row. Repoint B08ZLBJ45S -> B093H8RGXX also still open."
+    },
+    {
+     "slug": "castle-combo",
+     "name": "Castle Combo",
+     "old_price": 25.99,
+     "new_price": 25.99,
+     "changed": false,
+     "source": "UNVERIFIED, NO FEATURED OFFER, 2nd consecutive cycle -> FLAG FOR RE-ASIN. Amazon /gp/aw/d/B0DHWGS11S: the Firecrawl render was ship-blocked and carried no price (lp_asin=B0DHWGS11S, so the right PDP), and the script's jina retry yielded no price either. An independent jina probe (142,603 chars, 'Delivering to The Dalles 97058' = real US egress) shows 'No featured offers available' x4, 'Currently unavailable. We don't know when or if this item will be back in stock' x2, ZERO 'In Stock', ZERO displayPrice, ZERO offerListingId, ZERO percent-savings line. Every dollar amount on the page belongs to recommendation carousels. Nothing valid to read -> stored $25.99 held, NOT edited, NOT carried forward as confirmed. This is the second consecutive unavailable read (cycle 12 day 1 was the first, after a real $25.99 offer on cycle 11 day 1), so the row joins sprawlopolis and under-falling-skies in the buy-link decision queue."
+    }
+   ],
+   "note": "Cycle 13 day 1 (first block of cycle 13, taken 2026-12-08 06:0x UTC). 1 price change -> data.mjs WAS edited, ./node_modules/.bin/astro build run (108 pages, 2.85s), boardgamesdb restarted (active) and the change verified live: http://127.0.0.1:8083/game/blank-slate serves $24.97 and $22.69 is gone (the remaining $24.99 on that page is a related-item row). Committed 1fc9b82 and pushed to origin/main, git status clean. HEADLINE: the one move is BLANK SLATE B07G2VHPRW at $24.97 = +10.05% vs stored $22.69, a raise that lands just over the 10 percent line. It cleared the promo audit on two independent renders with zero badge, zero countdown, zero 'Typical price', zero 'List Price' and zero percent-savings line, so it is a plain Amazon-sold offer at street price and the old $22.69 was itself the discount that ended. The rest of the block is settling confirmation: 7-wonders-duel $29.59 (-1.33%) closes the Cyber Monday watch, its $25.99 promo expired and the regular offer is back just above stored $29.99, so the hold was right. azul off the alternate B077MZ2MPW is $31.99 exact, which shows the $24.99 (38 percent off a $39.99 list) read on cycle 12 day 1 has fully unwound, again validating the hold. cascadia off the alternate B093H8RGXX is $37.05 for the third consecutive cycle (-7.35%, still under the line). PROBLEM ROW: CASTLE COMBO B0DHWGS11S is buybox-less for a second consecutive cycle, 'No featured offers available' x4 plus 'Currently unavailable' x2 on a US-egress render that still resolves to the right ASIN, so price held at $25.99 and the row is now flagged for a re-ASIN or non-Amazon buy link. SYSTEM NOTE: firecrawl served only a degraded, ship-blocked first render this run (7-wonders-duel, blank-slate, castle-combo, cascadia all fell through to jina, azul too), so the whole block ran on jina with the per-ASIN timeout wrapper; no fetch failures and no dead-ASIN hangs. CARRY-FORWARD FLAGS: azul B0719HFT6H dead 12 cycles (repoint to B077MZ2MPW), cascadia B08ZLBJ45S dead 12 cycles (repoint to B093H8RGXX), under-falling-skies B08HGS1QYT unverified 9+ cycles, sprawlopolis B0DP3H8S4N buyable only at third-party $32.95, castle-combo B0DHWGS11S now unavailable twice. STANDING NORMALIZES (apply only on the next edit to that row): wavelength $32.00 -> $34.94, quake $39.40 -> $39.99, cascadia $39.99 -> $37.05, patchwork $29.85 -> $29.99, lost-cities $20.38 -> $20.98, final-girl $24.75 -> $24.99."
+  },
   {
    "day": 7,
    "cycle": 12,
