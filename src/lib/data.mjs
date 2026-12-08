@@ -57,7 +57,7 @@ export const games = [
   { slug: "herd-mentality", name: "Herd Mentality", category: "party-games", players: "4-20", playtime: 20, age: 10, rating: 7.4, complexity: 1.1, price: 24.99, asin: "B093HBBMPT", images: ["/images/herd-mentality.jpg"], tag: "budget",
     desc: "You get points for thinking like the majority. The twist? If your answer is unique, you get nothing. Don't be the pink cow.",
     why: "Hilarious with big groups. The only game where copying answers is the smart play." },
-  { slug: "blank-slate", name: "Blank Slate", category: "party-games", players: "3-8", playtime: 25, age: 8, rating: 7.5, complexity: 1.1, price: 22.69, asin: "B07G2VHPRW", images: ["/images/blank-slate.jpg"], tag: "budget",
+  { slug: "blank-slate", name: "Blank Slate", category: "party-games", players: "3-8", playtime: 25, age: 8, rating: 7.5, complexity: 1.1, price: 24.97, asin: "B07G2VHPRW", images: ["/images/blank-slate.jpg"], tag: "budget",
     desc: "A word association game where you pick a cue card and write a word that completes the phrase. Match with another player to score.",
     why: "Simple enough for kids, fun enough for adults. Great icebreaker." },
   { slug: "sushi-go", name: "Sushi Go!", category: "party-games", players: "2-5", playtime: 15, age: 8, rating: 7.1, complexity: 1.2, price: 11.99, asin: "B00J57VU44", images: ["/images/sushi-go.jpg", "/images/sushi-go-2.jpg", "/images/sushi-go-3.jpg", "/images/sushi-go-4.jpg"], tag: "budget",
