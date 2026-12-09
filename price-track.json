@@ -1,19 +1,19 @@
 {
- "day": 1,
+ "day": 2,
  "cycle": 13,
- "last_updated": "2026-12-08",
+ "last_updated": "2026-12-09",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 2,
+  "day": 3,
   "cycle": 13,
   "games": [
-   "castle-panic",
-   "catan",
-   "codenames",
-   "final-girl",
-   "forbidden-island"
+   "fox-in-the-forest",
+   "herd-mentality",
+   "horrified",
+   "jaipur",
+   "just-one"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 2,
+   "cycle": 13,
+   "date": "2026-12-09",
+   "games": [
+    {
+     "slug": "castle-panic",
+     "name": "Castle Panic",
+     "old_price": 34.95,
+     "new_price": 34.95,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0B3LGW2KH (4.8 stars, 442 ratings, lp_asin confirmed via brand link). Firecrawl render was degraded so the priced read came from the jina route: buybox $34.95 (buybox_json), In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $34.95 -> +0.00% -> no edit. This is the first re-read since the cycle 12 day 2 edit (24.47 -> 34.95) and the level has held for two full cycles, so that raise was a real regular-price move and not a badge-less promo blip."
+    },
+    {
+     "slug": "catan",
+     "name": "Catan (6th Edition)",
+     "old_price": 34.98,
+     "new_price": 34.98,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0DYK1ZH2D (4.7 stars, 1,809 ratings, lp_asin confirmed via brand link). Jina route after a degraded firecrawl render: buybox $34.98 (buybox_json), In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $34.98 -> +0.00% -> no edit. Same read as the cycle 12 day 2 edit level (39.99 -> 34.98), so the post-Cyber-Monday settlement is holding exactly."
+    },
+    {
+     "slug": "codenames",
+     "name": "Codenames",
+     "old_price": 24.97,
+     "new_price": 24.97,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0FJMQB63N (4.9 stars, asin_confirmed TRUE via final_url). Jina route after a degraded firecrawl render: buybox $24.97 (buybox_json), In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $24.97 -> +0.00% -> no edit. Third consecutive exact block, row stable."
+    },
+    {
+     "slug": "final-girl",
+     "name": "Final Girl",
+     "old_price": 24.75,
+     "new_price": 24.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B09N8R6296 (4.8 stars, 426 ratings, lp_asin confirmed via brand link). Jina route after a degraded firecrawl render: buybox $24.99 (buybox_json), In Stock, no ship block, no non-US delivery target, promo_price false. +0.97% vs stored $24.75 -> under the 10% line -> no edit. IMPORTANT: this CLEARS the stock flag. The row warned '[WARN not in stock]' on cycle 11 day 2 and cycle 12 day 2 (two consecutive blocks) while still parsing a buybox, which was the strike-out condition the last two notes set. This render has a featured offer, a clean buybox and a positive stock signal, so it reads as the usual mobile-PDP false negative and not a real stock problem. Standing normalize $24.75 -> $24.99 still applies only on the next edit that touches this row."
+    },
+    {
+     "slug": "forbidden-island",
+     "name": "Forbidden Island",
+     "old_price": 20.99,
+     "new_price": 20.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B003D7F4YY (4.8 stars, 10,514 ratings, lp_asin confirmed via brand link). Jina route after a degraded firecrawl render: buybox $20.99 (buybox_json), In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $20.99 -> +0.00% -> no edit. Fourth consecutive healthy-buybox cycle at exactly the stored value, so the row stays CLEARED of its old five-cycle OOS / no-featured-offer problem."
+    }
+   ],
+   "note": "Cycle 13 day 2 (taken 2026-12-09 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; git status verified clean at HEAD 105ed8a. HEADLINE: the block is a pure settling read. Four of five rows match stored to the cent (castle-panic $34.95, catan $34.98, codenames $24.97, forbidden-island $20.99) and the fifth, final-girl B09N8R6296, reads $24.99 (+0.97%), which is under the 10% line and therefore no edit. The useful findings are the two flags this block retires. FINAL-GIRL STOCK FLAG CLEARED: the row warned not-in-stock on cycles 11 and 12 day 2 while still parsing a buybox, and the previous notes said a third strike would make it a real stock problem. This render carries a featured offer, buybox_json $24.99 and a positive stock signal, so the warning was the mobile-PDP false negative, not an availability issue; the standing normalize 24.75 -> 24.99 stays pending until the next edit touches the row. CASTLE PANIC AND CATAN CONFIRM THEIR CYCLE 12 EDITS: both were raised/reset on 2026-12-02 (castle-panic 24.47 -> 34.95, catan 39.99 -> 34.98) and both still read exactly those levels two cycles later, so neither was a mis-read of an undetected discount. SYSTEM NOTE: firecrawl served a degraded render on all five ASINs this run, so every priced read came from the jina route with the per-ASIN timeout wrapper; all five returned asin_confirmed true (brand_lp x4, final_url x1), In Stock, no ship block, no non-US delivery target and promo_price false. Zero fetch failures, zero dead ASINs, zero hangs (whole 5-ASIN block under 3 minutes). CARRY-FORWARD FLAGS unchanged: castle-combo B0DHWGS11S buybox-less for a second consecutive cycle as of 12/08 (re-ASIN or non-Amazon buy link decision), under-falling-skies B08HGS1QYT unverified 8+ cycles (buy-link decision overdue), sprawlopolis B0DP3H8S4N only buyable at a third-party $32.95 (re-ASIN or Button Shy direct), azul primary B0719HFT6H dead 12+ cycles (repoint to B077MZ2MPW), cascadia primary B08ZLBJ45S dead 12+ cycles (repoint to B093H8RGXX). NEXT BLOCK: cycle 13 day 3, fox-in-the-forest, herd-mentality, horrified, jaipur, just-one."
+  },
   {
    "day": 1,
    "cycle": 13,
