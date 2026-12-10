@@ -68,7 +68,7 @@ export const games = [
     desc: "The deluxe Sushi Go! with a menu you build before each game. Choose from 20+ card types, keep the same pick-and-pass draft, and play up to 8 people out of one big tin.",
     why: "The upgrade for game nights that run six or more. The menu changes between sessions, so it never plays the same way twice." },
 
-  { slug: "just-one", name: "Just One (2025 Refresh)", category: "party-games", players: "3-7", playtime: 20, age: 8, rating: 7.8, complexity: 1.1, price: 16.24, asin: "B0FB6MQ3WB", images: ["/images/just-one.jpg"], tag: "award-winner",
+  { slug: "just-one", name: "Just One (2025 Refresh)", category: "party-games", players: "3-7", playtime: 20, age: 8, rating: 7.8, complexity: 1.1, price: 24.99, asin: "B0FB6MQ3WB", images: ["/images/just-one.jpg"], tag: "award-winner",
     desc: "A cooperative word association game where everyone helps one player guess a secret word. The catch? If any two players write the same clue, both clues are discarded. Simple, brilliant, and tense.",
     why: "Won Spiel des Jahres 2019 for a reason. Cooperative so nobody gets singled out. Best with 5-7." },
 
@@ -142,10 +142,10 @@ export const games = [
     why: "The dice take on Azul. Sharp, quiet, and gorgeous on the table. My pick for the nights Azul starts to feel solved." },
 
   // === FAMILY ===
-  { slug: "splendor", name: "Splendor", category: "family", players: "2-4", playtime: 30, age: 10, rating: 7.5, complexity: 1.9, price: 22.39, asin: "B00IZEUFIA", images: ["/images/splendor.jpg", "/images/splendor-2.png", "/images/splendor-3.png"], tag: "best-seller",
+  { slug: "splendor", name: "Splendor", category: "family", players: "2-4", playtime: 30, age: 10, rating: 7.5, complexity: 1.9, price: 31.99, asin: "B00IZEUFIA", images: ["/images/splendor.jpg", "/images/splendor-2.png", "/images/splendor-3.png"], tag: "best-seller",
     desc: "Collect gem tokens, buy development cards, and attract nobles to your court. Simple mechanics with satisfying strategic depth.",
     why: "30 minutes, easy rules, but every game feels different. Family favorite." },
-  { slug: "kingdomino", name: "Kingdomino", category: "family", players: "2-4", playtime: 20, age: 8, rating: 7.4, complexity: 1.2, price: 19.99, asin: "B01N3A4070", images: ["/images/kingdomino.jpg"], tag: "budget",
+  { slug: "kingdomino", name: "Kingdomino", category: "family", players: "2-4", playtime: 20, age: 8, rating: 7.4, complexity: 1.2, price: 19.95, asin: "B01N3A4070", images: ["/images/kingdomino.jpg"], tag: "budget",
     desc: "Draft domino tiles to build your kingdom. Each tile has two terrain types, match them strategically to score big. Quick, clever, and addictive.",
     why: "Gold standard for family games. Cheap, fast, fun for all ages." },
   { slug: "knitting-circle", name: "Knitting Circle", category: "family", players: "1-4", playtime: 35, age: 10, rating: 7.4, complexity: 1.8, price: 31.00, asin: "B0F8LNR6K8", images: ["/images/knitting-circle.jpg"], tag: "budget",
@@ -212,6 +212,9 @@ export const games = [
   { slug: "coup", name: "Coup", category: "card-games", players: "2-6", playtime: 15, age: 10, rating: 7.1, complexity: 1.5, price: 16.99, asin: "B00GDI4HX4", images: ["/images/coup.jpg"], tag: "award-winner",
     desc: "A social deduction game of bluffing and bribery. You hold two influence cards with unique powers. Bluff, bribe, and call out other players before they take you down. A 15 minute game of pure tension.",
     why: "The ultimate bluffing game. Pocket-sized, fast, and every round ends in betrayal." },
+  { slug: "sea-salt-and-paper", name: "Sea Salt & Paper", category: "card-games", players: "2-4", playtime: 30, age: 8, rating: 7.6, complexity: 1.5, price: 17.95, asin: "B0CFMY3SW2", images: [], tag: "budget",
+    desc: "A small deck of origami-style ocean cards. Collect pairs, trigger card effects, and call Stop once your hand is worth at least 7 points, then hope the last turn does not flip the round.",
+    why: "Best small card game for two to four. Fits in a coat pocket, plays in half an hour, and the Stop call is pure nerve." },
 
   // === COOPERATIVE ===
   { slug: "5-minute-dungeon", name: "5-Minute Dungeon", category: "cooperative", players: "2-5", playtime: 25, age: 8, rating: 7.0, complexity: 1.3, price: 29.74, asin: "B09HV7H5D2", images: [], tag: "budget",
