@@ -1,19 +1,19 @@
 {
- "day": 2,
+ "day": 3,
  "cycle": 13,
- "last_updated": "2026-12-09",
+ "last_updated": "2026-12-10",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 3,
+  "day": 4,
   "cycle": 13,
   "games": [
-   "fox-in-the-forest",
-   "herd-mentality",
-   "horrified",
-   "jaipur",
-   "just-one"
+   "kingdomino",
+   "lost-cities",
+   "love-letter",
+   "mysterium",
+   "patchwork"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 3,
+   "cycle": 13,
+   "date": "2026-12-10",
+   "games": [
+    {
+     "slug": "fox-in-the-forest",
+     "name": "Fox in the Forest",
+     "old_price": 15.99,
+     "new_price": 15.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B06XP7ZDH1 (4.6 stars): firecrawl pass failed, jina route, buybox $15.99 (buybox_json), In Stock, no ship block, no non-US delivery target, promo_price false, asin_confirmed TRUE via final_url. Exact match vs stored $15.99 -> +0.00% -> no edit. Second consecutive exact block after the 12/03 read, so the row is stable and no normalize is pending."
+    },
+    {
+     "slug": "herd-mentality",
+     "name": "Herd Mentality",
+     "old_price": 24.99,
+     "new_price": 19.99,
+     "changed": false,
+     "source": "PROMO, NO EDIT. Amazon /gp/aw/d/B093HBBMPT (4.7 stars, 5,746 ratings): firecrawl pass failed, jina route, buybox $19.99 (buybox_json, In Stock, no ship block, no non-US delivery target, asin_confirmed TRUE via brand lp_asin) = -20.01% vs stored $24.99, which would trip the 10 percent rule, but the script flagged promo_price and an independent x-no-cache jina probe (201,678 chars, 'Delivering to The Dalles 97058' = real US egress) confirms a timeboxed event offer: 'Holiday deal' badge + NO_OF_MINUTES/NO_OF_SECONDS countdown x3, '$19.99 with 20 percent savings', 'List Price: $24.99' and 'Deal ends: 1797666900000' = 2026-12-19 07:55:00 UTC. That is a badge + countdown + end-date promo, so per policy the visible buybox is an event price and stored $24.99 is held; the $19.99 is recorded here only. Reference price on the promo is $24.99, exactly the stored street price, so the stored value needs no correction either. WATCH: re-read after 2026-12-19 07:55 UTC before deciding the regular price."
+    },
+    {
+     "slug": "horrified",
+     "name": "Horrified",
+     "old_price": 33.99,
+     "new_price": 33.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07QQHTD4Q (4.8 stars, 4,254 ratings): firecrawl pass failed, jina route, buybox $33.99 (buybox_json), In Stock, no ship block, no non-US delivery target, promo_price false, asin_confirmed TRUE via brand lp_asin. Exact match vs stored $33.99 -> +0.00% -> no edit. Second consecutive exact block since the 11/26 edit (44.89 -> 33.99), so that edit is confirmed as a real regular-price move two full cycles later."
+    },
+    {
+     "slug": "jaipur",
+     "name": "Jaipur",
+     "old_price": 26.58,
+     "new_price": 26.58,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07SRMXRZB (4.8 stars, 3,466 ratings): firecrawl pass failed, jina route, buybox $26.58 (buybox_json), In Stock, no ship block, no non-US delivery target, promo_price false, asin_confirmed TRUE via brand lp_asin. Exact match vs stored $26.58 -> +0.00% -> no edit. Second consecutive exact block, row stable."
+    },
+    {
+     "slug": "just-one",
+     "name": "Just One (2025 Refresh)",
+     "old_price": 24.99,
+     "new_price": 24.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0FB6MQ3WB (4.9 stars): firecrawl pass failed, jina route, buybox $24.99 (buybox_json), In Stock, no ship block, no non-US delivery target, promo_price false, asin_confirmed TRUE via final_url. Exact match vs stored $24.99 -> +0.00% -> no edit. IMPORTANT: this reads the regular price back at the retail $24.99, so the cycle 12 day 3 discount read of $16.24 (35 percent off a $24.99 typical price) has fully unwound. data.mjs was manually reset to 24.99 in commit e89cccd ('verified price fixes'); today's clean badge-free buybox at exactly $24.99 independently confirms that reset is the correct street price. No normalize pending on this row."
+    }
+   ],
+   "note": "Cycle 13 day 3 (taken 2026-12-10 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; git status checked before and after, tree clean. HEADLINE: pure hold block. Four rows match stored to the cent (fox-in-the-forest $15.99, horrified $33.99, jaipur $26.58, just-one $24.99) and the fifth, herd-mentality B093HBBMPT, reads $19.99 = -20.01%, but it is a timeboxed 'Holiday deal' (badge + countdown + 'Deal ends: 1797666900000' = 2026-12-19 07:55 UTC, 20 percent off a $24.99 List Price) confirmed on an independent US-egress probe, so stored $24.99 is held and the promo is logged only. Two useful confirmations: (1) horrified stays exactly $33.99 two cycles after its 11/26 edit (44.89 -> 33.99), so it is a real regular-price move; (2) just-one reads exactly $24.99 with no badge, which validates the manual reset to 24.99 in commit e89cccd and closes the odd $16.24 level written on 12/03. SYSTEM NOTE: firecrawl served failed/degraded renders on all five ASINs this run, so every priced read came from the jina route with the per-ASIN timeout wrapper; all five returned asin_confirmed true (brand_lp x3, final_url x2), In Stock, no ship block, no non-US delivery target and promo_price false except herd-mentality. Zero fetch failures, zero dead ASINs, zero hangs (whole 5-ASIN block well under the 3-minute mark). SIDE FLAG OUTSIDE SCOPE: commit e89cccd also reset splendor $22.39 -> $31.99 and kingdomino $19.99 -> $19.95. The splendor revert contradicts the cycle 12 day 6 verified read ($22.39, Amazon-sold, 44 percent off a $39.99 list, two independent badge-free renders) and the 12/09 live page check, so day 6 of this cycle should re-read B00IZEUFIA and treat 31.99 as suspect unless the offer really moved back up. CARRY-FORWARD FLAGS unchanged: castle-combo B0DHWGS11S buybox-less 2+ cycles (re-ASIN or non-Amazon buy link), under-falling-skies B08HGS1QYT unverified 8+ cycles (buy-link decision overdue), sprawlopolis B0DP3H8S4N only buyable at a third-party $32.95 (re-ASIN or Button Shy direct), azul primary B0719HFT6H dead 12+ cycles (repoint to B077MZ2MPW), cascadia primary B08ZLBJ45S dead 12+ cycles (repoint to B093H8RGXX)."
+  },
   {
    "day": 2,
    "cycle": 13,
