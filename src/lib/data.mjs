@@ -235,7 +235,7 @@ export const games = [
   { slug: "horrified", name: "Horrified", category: "cooperative", players: "1-5", playtime: 60, age: 10, rating: 7.6, complexity: 2.3, price: 33.99, asin: "B07QQHTD4Q", images: ["/images/horrified.jpg"], tag: "award-winner",
     desc: "A cooperative monster-fighting game where you team up against classic movie monsters. Dracula, Frankenstein, the Mummy, each has unique mechanics.",
     why: "The best entry-level co-op. Theme is perfect, difficulty scales well." },
-  { slug: "mysterium", name: "Mysterium", category: "cooperative", players: "2-7", playtime: 45, age: 10, rating: 7.5, complexity: 1.8, price: 42.49, asin: "B0F4YNPYQM", images: ["/images/mysterium.jpg"], tag: "award-winner",
+  { slug: "mysterium", name: "Mysterium", category: "cooperative", players: "2-7", playtime: 45, age: 10, rating: 7.5, complexity: 1.8, price: 48.32, asin: "B0F4YNPYQM", images: ["/images/mysterium.jpg"], tag: "award-winner",
     desc: "One player is a ghost communicating through surreal dream cards. The others are psychics trying to solve a murder. Beautiful art, unique mechanics, no two games are alike.",
     why: "The cooperative Clue. Gorgeous components, great for creative groups." },
   { slug: "castle-panic", name: "Castle Panic", category: "cooperative", players: "1-6", playtime: 45, age: 7, rating: 7.0, complexity: 1.8, price: 34.95, asin: "B0B3LGW2KH", images: ["/images/castle-panic.jpg"], tag: "budget",
