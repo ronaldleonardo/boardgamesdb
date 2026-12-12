@@ -51,7 +51,7 @@ export const games = [
   { slug: "codenames-pictures", name: "Codenames: Pictures", category: "party-games", players: "4-8", playtime: 15, age: 10, rating: 7.1, complexity: 1.2, price: 24.99, asin: "B0FQJBWY98", images: [], tag: "best-seller",
     desc: "The same one-word clue game, but the cards are strange little images instead of words. Two teams race to describe pictures with a single clue and avoid the assassin square.",
     why: "The version for groups that have memorized the word list, or tables with younger readers. Images are harder to describe than words." },
-  { slug: "wavelength", name: "Wavelength", category: "party-games", players: "4-8", playtime: 30, age: 14, rating: 7.8, complexity: 1.4, price: 32.00, asin: "B07T446163", images: ["/images/wavelength.jpg"], tag: "award-winner",
+  { slug: "wavelength", name: "Wavelength", category: "party-games", players: "2-12", playtime: 30, age: 14, rating: 7.8, complexity: 1.4, price: 32.00, asin: "B07T446163", images: ["/images/wavelength.jpg"], tag: "award-winner",
     desc: "A mind-reading party game where you try to guess where your teammate is pointing on a hidden spectrum. Hot to cold, easy to hard, the tension is real.",
     why: "Perfect for groups that love conversation and debate. Every round is different." },
   { slug: "herd-mentality", name: "Herd Mentality", category: "party-games", players: "4-20", playtime: 20, age: 10, rating: 7.4, complexity: 1.1, price: 24.99, asin: "B093HBBMPT", images: ["/images/herd-mentality.jpg"], tag: "budget",
