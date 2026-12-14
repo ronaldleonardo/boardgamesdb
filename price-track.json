@@ -1,20 +1,19 @@
 {
- "day": 7,
- "cycle": 13,
- "last_updated": "2026-12-13",
+ "day": 1,
+ "cycle": 14,
+ "last_updated": "2026-12-14",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 7,
-  "cycle": 13,
+  "day": 1,
+  "cycle": 14,
   "games": [
-   "ticket-to-ride",
-   "under-falling-skies",
-   "uno",
-   "wavelength",
-   "wingspan",
-   "wingspan-solo"
+   "7-wonders-duel",
+   "azul",
+   "blank-slate",
+   "cascadia",
+   "castle-combo"
   ]
  },
  "schedule": {
@@ -70,6 +69,62 @@
   ]
  },
  "log": [
+  {
+   "day": 7,
+   "cycle": 13,
+   "date": "2026-12-14",
+   "games": [
+    {
+     "slug": "ticket-to-ride",
+     "name": "Ticket to Ride (2025 Refresh)",
+     "old_price": 39.99,
+     "new_price": 39.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0F8PKN4B7 (4.8 stars, 965 ratings, brand lp_asin -> asin_confirmed TRUE): firecrawl gave no usable price, priced read came from the jina route, buybox_json $39.99, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $39.99 -> +0.00% -> no edit. Second consecutive read at or above stored after the 12/07 $38.99 read (-2.50%), and the first exact block since the Cyber Monday $24.98 promo unwound, so stored $39.99 is the regular level."
+    },
+    {
+     "slug": "under-falling-skies",
+     "name": "Under Falling Skies",
+     "old_price": 29.99,
+     "new_price": 29.99,
+     "changed": false,
+     "source": "UNVERIFIED, 9th CONSECUTIVE CYCLE -> buy-link decision now the longest-open item on the board. Amazon /gp/aw/d/B08HGS1QYT: the pricing pass parsed no price and no positive stock signal (route firecrawl, asin_confirmed TRUE via brand lp_asin, in_stock false). Independent x-no-cache jina probe (152,968 chars, 'Delivering to The Dalles 97058' = real US egress, Title 'CGE Under Falling Skies Board Game ... solo ... dice placement strategy game', so the right PDP): 'Currently unavailable.' + 'We don\\'t know when or if this item will be back in stock.' x2, 'No featured offers available' x1, ZERO displayPrice, ZERO priceAmount, ZERO offerListingId, ZERO 'In Stock', ZERO percent-savings line. Nothing valid to read -> stored $29.99 held, NOT edited, NOT carried forward as confirmed. PDP still resolves to the right product, so this is not a dead ASIN: the open decision is the buy link (price from a live non-Amazon offer or drop the Amazon buy link)."
+    },
+    {
+     "slug": "uno",
+     "name": "Uno",
+     "old_price": 11.82,
+     "new_price": 11.59,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07P6MZPK3 (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $11.59, In Stock, no ship block, no non-US delivery target, promo_price false. -1.95% vs stored $11.82 -> under the 10% line -> no edit. Eighth consecutive cycle inside the $11.5-11.8 band, and this render carries no 'Deliver to Singapore' string, so it is the clean US offer and not the foreign-egress trap that the 12/06 run caught."
+    },
+    {
+     "slug": "wavelength",
+     "name": "Wavelength",
+     "old_price": 32.0,
+     "new_price": 34.94,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07T446163 (4.8 stars, 5,173 ratings, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $34.94, In Stock, no ship block, no non-US delivery target, promo_price false. +9.19% vs stored $32.00 -> 0.81 points under the 10% line -> no edit. Fourth consecutive read at this exact level ($34.99 cycle 10, $34.94 cycles 11, 12, 13 day 7), so the divergence is chronic and cannot trip the rule at this magnitude; standing normalize $32.00 -> $34.94 applies only on the next edit that touches this row, and the trigger price for a real edit is $35.20."
+    },
+    {
+     "slug": "wingspan",
+     "name": "Wingspan",
+     "old_price": 55.0,
+     "new_price": 55.0,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07YQ641NQ (4.8 stars, final_url -> asin_confirmed TRUE): jina route, buybox_json $55.00, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $55.00 -> +0.00% -> no edit. Fourth consecutive exact block, row stable at list."
+    },
+    {
+     "slug": "wingspan-solo",
+     "name": "Wingspan (Solo Mode)",
+     "old_price": 55.0,
+     "new_price": 55.0,
+     "changed": false,
+     "source": "Same product/ASIN as wingspan (B07YQ641NQ) -> $55.00 carried over from the verified wingspan read above. No separate listing, no separate fetch. Keep."
+    }
+   ],
+   "note": "Cycle 13 day 7, FINAL day of cycle 13 (taken 2026-12-14 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; git status verified clean at HEAD c467784 before and after. HEADLINE: the cycle closes on a pure hold block with no row near an edit. Four rows match stored to the cent or inside the band: ticket-to-ride $39.99 exact (brand lp_asin, In Stock, no badge), wingspan $55.00 exact (4th consecutive), wingspan-solo $55.00 carried from the same ASIN, and uno $11.59 at -1.95%. The fifth priced row, wavelength B07T446163, reads $34.94 = +9.19%, which is 26 cents under the $35.20 trigger and the fourth consecutive read at that same level, so it stays a standing normalize 32.00 -> 34.94 and nothing is written. Under falling skies B08HGS1QYT is UNVERIFIED for the 9th consecutive cycle: US-egress jina probe (The Dalles 97058) shows 'Currently unavailable' x2 plus 'No featured offers available' with zero displayPrice and zero offerListingId on a PDP that still resolves to the right product (title confirms CGE Under Falling Skies), so stored $29.99 is held, nothing is invented and nothing is carried forward as confirmed; the buy-link decision is now the longest-open item on the board. SYSTEM NOTE: firecrawl produced no usable price on any of the 5 ASINs again this run, so all four priced reads came from the jina route with the per-ASIN timeout wrapper, all four asin_confirmed true (brand_lp x3, final_url x1), In Stock, no ship block, no non-US delivery target and promo_price false; zero fetch failures and no hangs, whole block well under the 5-minute mark. CYCLE 13 SUMMARY (7 blocks, 36 rows, 2 edits total): mysterium 42.49 -> 48.32 (+13.72%, day 4) and blank-slate 22.69 -> 24.97 (+10.05%, day 1) were the only writes, both promo-audited clean on two independent renders. Cycle 13 also closed three audits: splendor's 31.99 reset was re-verified as correct against the old $22.39 level, just-one's 24.99 reset was validated by a badge-free buybox, and lost-cities plus final-girl had their not-in-stock warnings retired by clean featured offers. CARRY-FORWARD FLAGS into cycle 14, all unchanged and all buy-link or repoint decisions rather than price edits: under-falling-skies B08HGS1QYT unverified 9 cycles (decision overdue), sprawlopolis B0DP3H8S4N 'Currently unavailable' with zero dollar amounts for 3+ cycles (Button Shy direct or a new ASIN), castle-combo B0DHWGS11S buybox-less for 3 cycles, azul primary B0719HFT6H dead 13+ cycles (repoint to B077MZ2MPW), cascadia primary B08ZLBJ45S dead (repoint to B093H8RGXX). STANDING NORMALIZES pending on the next edit that touches a row: wavelength 32.00 -> 34.94, quake 39.40 -> 39.99, patchwork 29.85 -> 29.99, lost-cities 20.38 -> 19.95, cascadia 39.99 -> 37.05, final-girl 24.75 -> 24.99. WATCH next cycle: herd-mentality B093HBBMPT Holiday deal ends 2026-12-19 07:55 UTC, so its day 3 read (2026-12-17) still falls INSIDE the promo window and must be held again unless the deadline has passed; the first read after 12-19 is the one that decides its regular price. NEXT BLOCK: cycle 14 day 1 = 7-wonders-duel, azul, blank-slate, cascadia, castle-combo."
+  },
   {
    "day": 6,
    "cycle": 13,
