@@ -1,19 +1,19 @@
 {
- "day": 2,
+ "day": 3,
  "cycle": 14,
- "last_updated": "2026-12-16",
+ "last_updated": "2026-12-17",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 3,
+  "day": 4,
   "cycle": 14,
   "games": [
-   "fox-in-the-forest",
-   "herd-mentality",
-   "horrified",
-   "jaipur",
-   "just-one"
+   "kingdomino",
+   "lost-cities",
+   "love-letter",
+   "mysterium",
+   "patchwork"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 3,
+   "cycle": 14,
+   "date": "2026-12-17",
+   "games": [
+    {
+     "slug": "fox-in-the-forest",
+     "name": "Fox in the Forest",
+     "old_price": 15.99,
+     "new_price": 15.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B06XP7ZDH1 (4.6 stars, brand lp_asin -> asin_confirmed TRUE): firecrawl gave no usable price, priced read came from the jina route, buybox_json $15.99, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $15.99 -> +0.00% -> no edit. Third consecutive exact block at $15.99 (12/10, 12/03), row stable."
+    },
+    {
+     "slug": "herd-mentality",
+     "name": "Herd Mentality",
+     "old_price": 24.99,
+     "new_price": 19.99,
+     "changed": false,
+     "source": "PROMO, NO EDIT. Amazon /gp/aw/d/B093HBBMPT (4.7 stars, brand lp_asin -> asin_confirmed TRUE): firecrawl no usable price, jina route, buybox_json $19.99, In Stock, no ship block, no non-US delivery target, promo_price TRUE = -20.01% vs stored $24.99, which would trip the 10 percent rule. Independent x-no-cache probe of the same ASIN (38,381 chars, ?th=1 render; the plain /gp/aw/d jina hit was the 'continue shopping' wall twice and was discarded): desktop_buybox_group_1 displayPrice $19.99 / priceAmount 19.99 with a real offerListingId and buyingOptionType NEW, 'Limited time deal' badge, NO_OF_HOURS / NO_OF_MINUTES x3 / NO_OF_SECONDS countdown tokens, '$19.99 with 20 percent savings', 'Typical price: $24.99' and In Stock x6. Badge + countdown + Typical price = timeboxed event offer, the same 'Holiday deal' logged on cycle 13 day 3 with 'Deal ends: 1797666900000' = 2026-12-19 07:55 UTC, still inside its window today. Per policy the visible buybox is an event price -> stored $24.99 HELD, not edited; the $19.99 is recorded here only. Reference price is $24.99 = exactly the stored street price, so no correction is due either. WATCH unchanged: re-read after 2026-12-19 07:55 UTC; the first block after expiry is cycle 15 day 3 (2026-12-24)."
+    },
+    {
+     "slug": "horrified",
+     "name": "Horrified",
+     "old_price": 33.99,
+     "new_price": 33.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07QQHTD4Q (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $33.99, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $33.99 -> +0.00% -> no edit. Third consecutive exact block since the 11/26 edit (44.89 -> 33.99), so that edit is fully confirmed as a regular-price move."
+    },
+    {
+     "slug": "jaipur",
+     "name": "Jaipur",
+     "old_price": 26.58,
+     "new_price": 26.58,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07SRMXRZB (4.8 stars, 3,466 ratings, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $26.58, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $26.58 -> +0.00% -> no edit. Third consecutive exact block, row stable."
+    },
+    {
+     "slug": "just-one",
+     "name": "Just One (2025 Refresh)",
+     "old_price": 24.99,
+     "new_price": 24.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0FB6MQ3WB (4.6 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $24.99, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $24.99 -> +0.00% -> no edit. Third clean badge-free block at the $24.99 retail since the e89cccd manual reset, so that reset is now confirmed across a full cycle."
+    }
+   ],
+   "note": "Cycle 14 day 3 (taken 2026-12-17 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; git status verified clean at HEAD e580db3 before the fetches. HEADLINE: pure hold block with one live promo. Four of five rows read exactly their stored values: fox-in-the-forest $15.99, horrified $33.99, jaipur $26.58, just-one $24.99 (all three-cycle-exact stability, horrified and just-one now fully confirming their late-November/December edits). The fifth, herd-mentality B093HBBMPT, reads $19.99 = -20.01% vs stored $24.99 and the script flags promo_price TRUE; an independent x-no-cache probe confirms the main buybox carries a 'Limited time deal' badge, NO_OF_HOURS/NO_OF_MINUTES/NO_OF_SECONDS countdown tokens, '$19.99 with 20 percent savings' and 'Typical price: $24.99' with six In Stock signals, i.e. the same timeboxed event offering logged on 12/10 (Holiday deal, deal end 2026-12-19 07:55 UTC), still inside its window. Per policy the visible buybox is an event price, so stored $24.99 is held, nothing is written, and the reference price matches the stored value so no correction is due either; the re-read-after-expiry watch carries to cycle 15 day 3 (2026-12-24). SYSTEM NOTE: firecrawl served no usable price on any of the five ASINs again this run, so all five priced reads came from the jina route with the per-ASIN timeout wrapper; all five returned asin_confirmed true (brand_lp x5), In Stock, no ship block, no non-US delivery target, promo_price false except herd-mentality; zero fetch failures, zero dead-ASIN stalls, whole 5-ASIN block well under 3 minutes. Probe note: the plain /gp/aw/d herd-mentality jina call hit the 414-byte 'continue shopping' wall twice before the ?th=1 render came back at 38k, so a ?th=1 retry is the cheap way past that wall. CARRY-FORWARD FLAGS unchanged: castle-combo B0DHWGS11S buybox-less 3+ cycles (re-ASIN or non-Amazon buy link), under-falling-skies B08HGS1QYT unverified 9+ cycles (buy-link decision overdue), sprawlopolis B0DP3H8S4N fully unavailable (Button Shy direct or different ASIN), azul primary B0719HFT6H dead (repoint to B077MZ2MPW), cascadia primary B08ZLBJ45S dead (repoint to B093H8RGXX). Standing normalizes pending on their next edit: final-girl 24.75 -> 24.94/24.99, quake 39.40 -> 39.99, wavelength 32.00 -> 34.94, patchwork 29.85 -> 29.99, lost-cities 20.38 -> 19.95, blank-slate 24.97 -> 22.69. Beyond 10 percent of stored, watch these: blank-slate reads $22.69 vs stored $24.97 (-9.13%) so any further slip crosses the line."
+  },
   {
    "day": 2,
    "cycle": 14,
