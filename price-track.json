@@ -1,19 +1,19 @@
 {
- "day": 3,
+ "day": 4,
  "cycle": 14,
- "last_updated": "2026-12-17",
+ "last_updated": "2026-12-18",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 4,
+  "day": 5,
   "cycle": 14,
   "games": [
-   "kingdomino",
-   "lost-cities",
-   "love-letter",
-   "mysterium",
-   "patchwork"
+   "pandemic",
+   "quake",
+   "sequence",
+   "skull-king",
+   "spirit-island"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 4,
+   "cycle": 14,
+   "date": "2026-12-18",
+   "games": [
+    {
+     "slug": "kingdomino",
+     "name": "Kingdomino",
+     "old_price": 19.95,
+     "new_price": 19.95,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B01N3A4070 (4.8 stars, brand_lp -> asin_confirmed TRUE): jina route, buybox_json $19.95, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $19.95 -> +0.00% -> no edit. Fifth consecutive exact block; old no-featured-offer flag stays CLEARED."
+    },
+    {
+     "slug": "lost-cities",
+     "name": "Lost Cities",
+     "old_price": 20.38,
+     "new_price": 19.95,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07KLWPHFF (4.8 stars, brand_lp -> asin_confirmed TRUE): jina route, buybox_json $19.95, In Stock, no ship block, no non-US delivery target, promo_price false. -2.11% vs stored $20.38 -> under the 10% line -> no edit. Third consecutive clean block at $19.95 since the two not-in-stock reads were cleared on 12/11; standing normalize $20.38 -> $19.95 applies only on the next edit that touches this row."
+    },
+    {
+     "slug": "love-letter",
+     "name": "Love Letter",
+     "old_price": 15.99,
+     "new_price": 15.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0F2J8DVHH (4.8 stars, brand_lp -> asin_confirmed TRUE): jina route, buybox_json $15.99, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $15.99 -> +0.00% -> no edit. Third consecutive exact block at list; the Black Friday $10.99 promo stayed unwound."
+    },
+    {
+     "slug": "mysterium",
+     "name": "Mysterium",
+     "old_price": 48.32,
+     "new_price": 42.47,
+     "changed": true,
+     "source": "Amazon /gp/aw/d/B0F4YNPYQM (title 'Mysterium Board Game (2025 Refresh)', 4.2 stars, brand_lp -> asin_confirmed TRUE): jina route, buybox_json $42.47, In Stock ('Only 7 left in stock - order soon'), no ship block, no non-US delivery target, promo_price false. -12.11% vs stored $48.32 -> ABOVE 10% -> PROMO AUDIT BEFORE EDITING, two independent x-no-cache jina renders of the same ASIN (29,096 and 29,080 chars, 'Delivering to The Dalles 97058' = real US egress, Final URL ?th=1): both read desktop_buybox_group_1 displayPrice $42.47 / priceAmount 42.47 with a real offerListingId and buyingOptionType NEW, and '$42.47 with 15 percent savings' against 'List Price: $49.99'. ZERO 'Typical price', ZERO 'Limited time deal', ZERO 'Holiday deal', ZERO 'Black Friday', ZERO 'Deal ends', ZERO 'Ends in', ZERO NO_OF_HOURS/NO_OF_MINUTES/NO_OF_SECONDS countdown, ZERO coupon. Same class as the $42.49 read accepted on 12/04 (also 15 percent off the same $49.99 list, no badge) -> plain list-price discount = regular street price -> data.mjs EDITED 48.32 -> 42.47. Note the featured offer is shipped/sold by reVend (third-party, FREE delivery Tuesday December 29), a Used/Amazon Resale offer at $37.21 sits below it; the buybox price is what we track. Context: the 12/11 raise 42.49 -> 48.32 has now fully reversed, so the 48.32 was a transient ~2-week bump, not a new level."
+    },
+    {
+     "slug": "patchwork",
+     "name": "Patchwork",
+     "old_price": 29.85,
+     "new_price": 29.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0FPXTLZ21 (4.7 stars, brand_lp -> asin_confirmed TRUE): jina route, buybox_json $29.99, In Stock, no ship block, no non-US delivery target, promo_price false. +0.47% vs the odd stored $29.85 -> under the 10% line -> no edit. Fourth consecutive block pricing at $29.99 against stored $29.85, so the divergence is chronic and harmless; normalize $29.85 -> $29.99 only on the next edit that touches this row."
+    }
+   ],
+   "note": "Cycle 14 day 4 (taken 2026-12-18 06:0x UTC). 1 price change -> data.mjs WAS edited, ./node_modules/.bin/astro build run (112 pages, 4.32s), boardgamesdb restarted (active) and the change verified live: http://127.0.0.1:8083/game/mysterium serves $42.47 and $48.32 is gone. HEADLINE: MYSTERIUM B0F4YNPYQM fell back to $42.47 = -12.11% vs the $48.32 written on cycle 13 day 4 (12/11), i.e. the +13.72% raise has fully reversed inside two cycles. The promo audit is clean on two independent x-no-cache renders: $42.47 is Amazon-fulfilled buybox at '15 percent savings' off a $49.99 List Price with zero deal badge, zero countdown, zero 'Typical price' and zero coupon, exactly the same shape as the $42.49 read accepted on 12/04, so this is a plain list-price discount = regular street price. Caveat recorded: the featured offer is sold/shipped by reVend (third-party) with a $37.21 Amazon Resale used offer beneath it; the buybox price is the tracked number. Rest of the block is confirmation: kingdomino $19.95 exact (5th straight), love-letter $15.99 exact (3rd, BF promo still unwound), lost-cities $19.95 = -2.11% (3rd clean block since the not-in-stock warning cleared 12/11, standing normalize 20.38 -> 19.95), patchwork $29.99 = +0.47% (4th chronic read, normalize only on next edit). SYSTEM NOTE: all five priced reads came from the jina route this run with the per-ASIN timeout wrapper; all five returned asin_confirmed true (brand_lp x5), In Stock, ship_block false, promo_price false and no non-US delivery target; zero fetch failures, no dead-ASIN stalls, whole 5-ASIN block well under 4 minutes. CARRY-FORWARD FLAGS unchanged: castle-combo B0DHWGS11S buybox-less 4 cycles (re-ASIN or non-Amazon buy link), under-falling-skies B08HGS1QYT unverified 10+ cycles (buy-link decision overdue), sprawlopolis B0DP3H8S4N fully unavailable (Button Shy direct or different ASIN), azul primary B0719HFT6H dead (repoint to B077MZ2MPW), cascadia primary B08ZLBJ45S dead (repoint to B093H8RGXX). WATCH: herd-mentality B093HBBMPT Holiday deal ends 2026-12-19 07:55 UTC - re-read after that (cycle 15 day 3, 2026-12-24) before deciding its regular price."
+  },
   {
    "day": 3,
    "cycle": 14,
