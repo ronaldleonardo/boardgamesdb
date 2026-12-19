@@ -226,7 +226,7 @@ export const games = [
   { slug: "sky-team", name: "Sky Team", category: "cooperative", players: "2", playtime: 20, age: 12, rating: 7.9, complexity: 2.0, price: 32.99, asin: "B0CHD8RCSJ", images: [], tag: "award-winner",
     desc: "A two-player cooperative dice game about landing an airliner. Pilot and co-pilot each roll four dice behind a screen, then place them in silence on a cockpit panel: axis, engines, flaps, gear, radio and brakes. Seven rounds, twenty airports.",
     why: "Spiel des Jahres 2024 and the first strictly two-player winner. Tense, quick, and it teaches you to read a partner instead of talking over them." },
-  { slug: "pandemic", name: "Pandemic", category: "cooperative", players: "2-4", playtime: 45, age: 8, rating: 7.6, complexity: 2.5, price: 35.56, asin: "B00A2HD40E", images: ["/images/pandemic.jpg"], tag: "best-seller",
+  { slug: "pandemic", name: "Pandemic", category: "cooperative", players: "2-4", playtime: 45, age: 8, rating: 7.6, complexity: 2.5, price: 39.99, asin: "B00A2HD40E", images: ["/images/pandemic.jpg"], tag: "best-seller",
     desc: "Work together to stop global outbreaks. Each player has a unique role: medic, scientist, dispatcher. You must cure four diseases before time runs out.",
     why: "The gateway co-op game. Tension, teamwork, and that 'one more game' feeling." },
   { slug: "pandemic-hot-zone-north-america", name: "Pandemic: Hot Zone - North America", category: "cooperative", players: "2-4", playtime: 30, age: 8, rating: 7.0, complexity: 2.0, price: 17.89, asin: "B084ZZDSZY", images: [], tag: "budget",
@@ -264,7 +264,7 @@ export const games = [
   { slug: "under-falling-skies", name: "Under Falling Skies", category: "solo", players: "1", playtime: 30, age: 10, rating: 8.1, complexity: 2.3, price: 29.99, asin: "B08HGS1QYT", images: ["/images/under-falling-skies.jpg", "/images/under-falling-skies-2.png", "/images/under-falling-skies-3.png", "/images/under-falling-skies-4.png"], tag: "award-winner",
     desc: "A dice placement game where you defend Earth from alien invasion. Each dice pip becomes a ship or research action. Campaign mode adds persistent upgrades and story.",
     why: "Best pure solo game. Dice placement meets tower defense. Campaign is brilliant." },
-  { slug: "spirit-island", name: "Spirit Island", category: "solo", players: "1-4", playtime: 90, age: 13, rating: 8.5, complexity: 4.0, price: 44.99, asin: "B01MUHP51S", images: ["/images/spirit-island.jpg", "/images/spirit-island-2.jpg", "/images/spirit-island-3.jpg", "/images/spirit-island-4.jpg"], tag: "premium",
+  { slug: "spirit-island", name: "Spirit Island", category: "solo", players: "1-4", playtime: 90, age: 13, rating: 8.5, complexity: 4.0, price: 57.33, asin: "B01MUHP51S", images: ["/images/spirit-island.jpg", "/images/spirit-island-2.jpg", "/images/spirit-island-3.jpg", "/images/spirit-island-4.jpg"], tag: "premium",
     desc: "The ultimate solo puzzle. Play as a nature spirit defending your island from colonizers. Unique powers, deep strategy, and every game is a brain-burning challenge.",
     why: "The most respected solo game on BGG (8.5 rating). Not for beginners, but unmatched depth." }
 ];

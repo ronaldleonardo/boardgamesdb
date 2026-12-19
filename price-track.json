@@ -1,19 +1,19 @@
 {
- "day": 4,
+ "day": 5,
  "cycle": 14,
- "last_updated": "2026-12-18",
+ "last_updated": "2026-12-19",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 5,
+  "day": 6,
   "cycle": 14,
   "games": [
-   "pandemic",
-   "quake",
-   "sequence",
-   "skull-king",
-   "spirit-island"
+   "splendor",
+   "sprawlopolis",
+   "star-realms",
+   "sushi-go",
+   "the-crew"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 5,
+   "cycle": 14,
+   "date": "2026-12-19",
+   "games": [
+    {
+     "slug": "pandemic",
+     "name": "Pandemic",
+     "old_price": 35.56,
+     "new_price": 39.99,
+     "changed": true,
+     "source": "Amazon /gp/aw/d/B00A2HD40E (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $39.99, In Stock, no ship block, no non-US delivery target, promo_price false. +12.46% vs stored $35.56 -> ABOVE 10% -> PROMO AUDIT BEFORE EDITING, two independent x-no-cache jina renders of the same ASIN with ?th=1 (25,208 and 25,220 chars, both 'Delivering to The Dalles 97058' = real US egress): both read desktop_buybox_group_1 displayPrice $39.99 / priceAmount 39.99 with a real offerListingId and buyingOptionType NEW, '$39.99 with 20 percent savings' against 'List Price: $49.99', In Stock, Amazon's Choice, 3K+ bought in past month. ZERO 'Typical price', ZERO 'Limited time deal', ZERO 'Holiday deal', ZERO 'Black Friday', ZERO 'Deal ends', ZERO 'Ends in', ZERO NO_OF_HOURS/NO_OF_MINUTES/NO_OF_SECONDS countdown, ZERO coupon. Plain list-price discount = regular street price -> data.mjs EDITED 35.56 -> 39.99. Context: the 12/05 edit wrote 35.56 off a $49.99 list (promo-audited clean at the time) and 12/12 priced $33.99, so the row sat in the low 30s for two cycles; $39.99 is 20 percent off the same $49.99 list without any badge, i.e. the normal Amazon-sold band for this game."
+    },
+    {
+     "slug": "quake",
+     "name": "Quacks Board Game",
+     "old_price": 39.4,
+     "new_price": 39.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0F4SRMRG9 (4.6 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $39.99, In Stock, no ship block, no non-US delivery target, promo_price false. +1.50% vs the odd stored $39.40 -> under 10% -> no edit. 11th consecutive cycle reading $39.99 against stored $39.40, so the divergence is chronic and will never trip the rule; standing normalize $39.40 -> $39.99 applies only on the next edit that touches this row."
+    },
+    {
+     "slug": "sequence",
+     "name": "Sequence",
+     "old_price": 14.97,
+     "new_price": 14.97,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B00000IVAK (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $14.97, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $14.97 -> +0.00% -> no edit. Sixth consecutive exact block at $14.97, row stable."
+    },
+    {
+     "slug": "skull-king",
+     "name": "Skull King",
+     "old_price": 19.99,
+     "new_price": 19.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B00CK1EJG8 (4.9 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $19.99, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $19.99 -> +0.00% -> no edit. Third consecutive exact block since the Black Friday $15.99 promo fully unwound, so stored $19.99 is confirmed as the regular price three cycles running."
+    },
+    {
+     "slug": "spirit-island",
+     "name": "Spirit Island",
+     "old_price": 44.99,
+     "new_price": 57.33,
+     "changed": true,
+     "source": "Amazon /gp/aw/d/B01MUHP51S (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $57.33, In Stock, no ship block, no non-US delivery target, promo_price false. +27.43% vs stored $44.99 -> ABOVE 10% -> PROMO AUDIT BEFORE EDITING, two independent x-no-cache jina renders of the same ASIN with ?th=1 (24,951 and 24,957 chars, both 'Delivering to The Dalles 97058' = real US egress): both read desktop_buybox_group_1 displayPrice $57.33 / priceAmount 57.33 with a real offerListingId and buyingOptionType NEW, '$57.33 with 12 percent savings' against 'List Price: $64.99', In Stock x4, 4K+ bought in past month, FREE delivery Wednesday December 30, and MerchantId=ATVPDKIKX0DER (Amazon.com itself, not a third-party seller). ZERO 'Typical price', ZERO 'Limited time deal', ZERO 'Holiday deal', ZERO 'Black Friday', ZERO 'Deal ends', ZERO 'Ends in', ZERO NO_OF_HOURS/NO_OF_MINUTES/NO_OF_SECONDS countdown, ZERO coupon. Plain Amazon-sold list-price discount = regular street price -> data.mjs EDITED 44.99 -> 57.33. Context: $44.99 had read exactly for many cycles (it was the number the row held since before 11/28), so either that level was a long-running discount that has now ended or the offer reset to its normal 12-percent-off-list posture; the clean badge-free Amazon-sold render today is what the policy tracks."
+    }
+   ],
+   "note": "Cycle 14 day 5 (taken 2026-12-19 06:0x UTC). 2 price changes -> data.mjs WAS edited, ./node_modules/.bin/astro build run (112 pages, 2.78s), boardgamesdb restarted (active) and both changes verified live: http://127.0.0.1:8083/game/pandemic serves $39.99 and $35.56 is gone, http://127.0.0.1:8083/game/spirit-island serves $57.33 and $44.99 is gone. HEADLINE: two upward edits in one block, the biggest move on the board in weeks. PANDEMIC B00A2HD40E read $39.99 = +12.46% vs the $35.56 written on 12/05 and audited clean on two independent US-egress renders: buybox blob at $39.99 with a real offerListingId, In Stock, '$39.99 with 20 percent savings' off a $49.99 List Price, zero badge, zero countdown, zero 'Typical price', zero coupon. SPIRIT ISLAND B01MUHP51S read $57.33 = +27.43% vs the long-standing $44.99 and audited the same way: buybox blob at $57.33, In Stock x4, 4K+ bought in past month, '$57.33 with 12 percent savings' off a $64.99 List Price, MerchantId=ATVPDKIKX0DER (sold by Amazon.com), zero badge, zero countdown, zero 'Typical price', zero coupon, so it is a plain Amazon-sold list-price discount and not a third-party or event price. Rest of the block is confirmation: sequence $14.97 exact (6th straight), skull-king $19.99 exact (3rd, BF promo stays unwound), quake $39.99 = +1.50% (11th chronic read, standing normalize 39.40 -> 39.99 on the next edit that touches the row). SYSTEM NOTE: all five priced reads came from the jina route with the per-ASIN timeout wrapper; all five returned asin_confirmed true (brand_lp x5), In Stock, ship_block false, promo_price false and no non-US delivery target; zero fetch failures, no dead-ASIN stalls, whole 5-ASIN block finished inside the 10-minute window and the four audit probes ran clean. CARRY-FORWARD FLAGS unchanged: castle-combo B0DHWGS11S buybox-less 4 cycles (re-ASIN or non-Amazon buy link), under-falling-skies B08HGS1QYT unverified 10+ cycles (buy-link decision overdue), sprawlopolis B0DP3H8S4N fully unavailable (Button Shy direct or different ASIN), azul primary B0719HFT6H dead (repoint to B077MZ2MPW), cascadia primary B08ZLBJ45S dead (repoint to B093H8RGXX). WATCH: herd-mentality B093HBBMPT Holiday deal ends 2026-12-19 07:55 UTC, so its logged promo just expired; the next block that touches it is cycle 15 day 3 (2026-12-24) where the post-promo regular price gets decided. NEXT: cycle 14 day 6, games splendor, sprawlopolis, star-realms, sushi-go, the-crew."
+  },
   {
    "day": 4,
    "cycle": 14,
