@@ -216,7 +216,7 @@ export const games = [
     desc: "A social deduction game of bluffing and bribery. You hold two influence cards with unique powers. Bluff, bribe, and call out other players before they take you down. A 15 minute game of pure tension.",
     why: "The ultimate bluffing game. Pocket-sized, fast, and every round ends in betrayal." },
   { slug: "sea-salt-and-paper", name: "Sea Salt & Paper", category: "card-games", players: "2-4", playtime: 30, age: 8, rating: 7.6, complexity: 1.5, price: 17.95, asin: "B0CFMY3SW2", images: [], tag: "budget",
-    desc: "A small deck of origami-style ocean cards. Collect pairs, trigger card effects, and call Stop once your hand is worth at least 7 points, then hope the last turn does not flip the round.",
+    desc: "A small deck of origami-style ocean cards. Collect pairs, trigger card effects, and call Stop once your hand is worth 7 points.",
     why: "Best small card game for two to four. Fits in a coat pocket, plays in half an hour, and the Stop call is pure nerve." },
 
   // === COOPERATIVE ===
