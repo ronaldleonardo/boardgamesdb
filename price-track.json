@@ -1,19 +1,20 @@
 {
- "day": 5,
+ "day": 6,
  "cycle": 14,
- "last_updated": "2026-12-19",
+ "last_updated": "2026-12-20",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 6,
+  "day": 7,
   "cycle": 14,
   "games": [
-   "splendor",
-   "sprawlopolis",
-   "star-realms",
-   "sushi-go",
-   "the-crew"
+   "ticket-to-ride",
+   "under-falling-skies",
+   "uno",
+   "wavelength",
+   "wingspan",
+   "wingspan-solo"
   ]
  },
  "schedule": {
@@ -69,6 +70,54 @@
   ]
  },
  "log": [
+  {
+   "day": 6,
+   "cycle": 14,
+   "date": "2026-12-20",
+   "games": [
+    {
+     "slug": "splendor",
+     "name": "Splendor",
+     "old_price": 31.99,
+     "new_price": 31.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B00IZEUFIA (4.9 stars, brand lp_asin -> asin_confirmed TRUE): firecrawl route, buybox_json $31.99, In Stock, no ship block, promo_price false, but the render carried a non-US delivery-location warning. Exact match vs stored $31.99 -> +0.00% -> no edit. The cycle 13 day 6 clean US-egress probe already confirmed $31.99 as the regular badge-free price off the $39.99 list, so the non-US flag on this render changes nothing: stored value re-confirmed to the cent, no normalize pending."
+    },
+    {
+     "slug": "sprawlopolis",
+     "name": "Sprawlopolis",
+     "old_price": 12.99,
+     "new_price": 39.95,
+     "changed": false,
+     "source": "UNVERIFIED / NO EDIT, but the game is buyable again after two fully-unavailable cycles. Amazon /gp/aw/d/B0DP3H8S4N: firecrawl pass failed, jina route returned buybox_json $39.95 = +207.54% vs stored $12.99 with asin_confirmed FALSE. Independent x-no-cache jina probes of the same ASIN: the ?th=1 variant hit the 418-byte 'continue shopping' wall, the plain URL returned two healthy renders (19,096 and 19,815 chars) with Title 'Amazon.com: Sprawlopolis Button Shy Wallet Game', 'Delivering to The Dalles 97058' = real US egress, desktop_buybox_group_1 displayPrice $39.95 / priceAmount 39.95 with a real offerListingId and buyingOptionType NEW, 'Only 3 left in stock - order soon', Add to cart / Buy Now present, 4.3 stars (8 ratings), third-party seller AH08ODY6VQ02U, ZERO 'Currently unavailable', ZERO 'No featured offers', ZERO 'List Price', ZERO percent-savings line, ZERO deal badge or countdown. So the PDP resolves to the right product and has one third-party offer at $39.95 = roughly 3.1x the $12.99 MSRP. Per the rules asin_confirmed is false (no brand lp_asin / final URL) so the price is invalid and nothing is written; independently, a single third-party marketplace offer at 3x list is not the regular street price this row tracks (same policy as the $32.95 Accedure offer logged on cycle 12 day 6). Stored $12.99 HELD, not carried forward as confirmed. FLAG STANDS: buy-link decision (Button Shy direct storefront or a different ASIN) rather than a price edit."
+    },
+    {
+     "slug": "star-realms",
+     "name": "Star Realms",
+     "old_price": 17.95,
+     "new_price": 17.95,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B00HRGMPIU (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $17.95, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $17.95 -> +0.00% -> no edit. Fifth consecutive exact block at $17.95, row stable."
+    },
+    {
+     "slug": "sushi-go",
+     "name": "Sushi Go!",
+     "old_price": 11.99,
+     "new_price": 11.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B00J57VU44 (4.7 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $11.99, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $11.99 -> +0.00% -> no edit. Sixth consecutive block at $11.99, row stable."
+    },
+    {
+     "slug": "the-crew",
+     "name": "The Crew: The Quest for Planet Nine",
+     "old_price": 14.95,
+     "new_price": 14.95,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B084GP7X3P (4.7 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $14.95, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $14.95 -> +0.00% -> no edit. Fourth clean read at $14.95 since the 12/06 Singapore-egress trap, delivery_non_us guard quiet, US regular price confirmed at stored value."
+    }
+   ],
+   "note": "Cycle 14 day 6 (taken 2026-12-20 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; git status verified clean at HEAD 8ec5fea (Auto-backup 2026-12-20 05:00:05) before the fetches. HEADLINE: four rows pin to the exact stored cent and the one flagged row changed state without becoming priceable. SPLENDOR B00IZEUFIA $31.99 exact (firecrawl route, brand_lp confirmed, In Stock, no promo; render carried a non-US delivery warning but the value matches the clean US $31.99 verified on 12/13, so no edit and no pending normalize). STAR REALMS B00HRGMPIU $17.95 exact (5th straight), SUSHI GO B00J57VU44 $11.99 exact (6th straight), THE CREW B084GP7X3P $14.95 exact (4th clean US read, delivery guard quiet). PROBLEM ROW SPRAWLOPOLIS B0DP3H8S4N is buyable again after two cycles of 'Currently unavailable' / 'No featured offers': a 19k US-egress jina render (The Dalles 97058) resolves to the right Button Shy PDP with a desktop buybox at $39.95, real offerListingId, 'Only 3 left in stock', third-party seller AH08ODY6VQ02U, zero list/percent/badge fields, and ZERO dollar amounts were present in the 12/13 render. But the script marks asin_confirmed FALSE and $39.95 is +207.54% (about 3.1x the $12.99 MSRP), so per the rules the price is invalid and is NOT written; a lone third-party marketplace offer at 3x list is also not the regular street price this row tracks. Stored $12.99 HELD, nothing invented, nothing carried forward as confirmed, and the buy-link decision (Button Shy direct or a different ASIN) stays open. SYSTEM NOTE: firecrawl worked on splendor ($31.99) and failed on sprawlopolis; the other four priced reads came from the jina route with the per-ASIN timeout wrapper. Four of five returned asin_confirmed true (brand_lp x4), In Stock, ship_block false, promo_price false; the fifth (sprawlopolis) returned asin_confirmed false and was not edited. Zero hangs, no dead-ASIN stalls, no rate-limit retries needed, whole block plus two probes well inside the window. CARRY-FORWARD FLAGS unchanged: castle-combo B0DHWGS11S buybox-less (re-ASIN or non-Amazon buy link), under-falling-skies B08HGS1QYT unverified 10+ cycles (buy-link decision overdue, next checked tomorrow day 7), sprawlopolis B0DP3H8S4N third-party-only at $39.95 (Button Shy direct or different ASIN), azul primary B0719HFT6H dead (repoint to B077MZ2MPW), cascadia primary B08ZLBJ45S dead (repoint to B093H8RGXX). WATCH: herd-mentality B093HBBMPT Holiday deal window ended 2026-12-19 07:55 UTC; first re-read is cycle 15 day 3 (2026-12-24)."
+  },
   {
    "day": 5,
    "cycle": 14,
