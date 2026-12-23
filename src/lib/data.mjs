@@ -45,7 +45,7 @@ export const categories = {
 
 export const games = [
   // === PARTY GAMES ===
-  { slug: "codenames", name: "Codenames", category: "party-games", players: "4-8", playtime: 15, age: 14, rating: 7.7, complexity: 1.2, price: 21.22, asin: "B0FJMQB63N", images: ["/images/codenames.jpg", "/images/codenames-1.jpg", "/images/codenames-2.jpg", "/images/codenames-3.jpg"], tag: "best-seller",
+  { slug: "codenames", name: "Codenames", category: "party-games", players: "4-8", playtime: 15, age: 14, rating: 7.7, complexity: 1.2, price: 24.97, asin: "B0FJMQB63N", images: ["/images/codenames.jpg", "/images/codenames-1.jpg", "/images/codenames-2.jpg", "/images/codenames-3.jpg"], tag: "best-seller",
     desc: "The word association party game that took the world by storm. Split into two teams, spymasters give one-word clues to guide their teammates to the right words, but watch out for the assassin.",
     why: "Easy to teach, plays up to 8, always different. Best party game for non-gamers." },
   { slug: "codenames-pictures", name: "Codenames: Pictures", category: "party-games", players: "4-8", playtime: 15, age: 10, rating: 7.1, complexity: 1.2, price: 24.99, asin: "B0FQJBWY98", images: [], tag: "best-seller",
