@@ -266,7 +266,18 @@ export const games = [
     why: "Best pure solo game. Dice placement meets tower defense. Campaign is brilliant." },
   { slug: "spirit-island", name: "Spirit Island", category: "solo", players: "1-4", playtime: 90, age: 13, rating: 8.5, complexity: 4.0, price: 57.33, asin: "B01MUHP51S", images: ["/images/spirit-island.jpg", "/images/spirit-island-2.jpg", "/images/spirit-island-3.jpg", "/images/spirit-island-4.jpg"], tag: "premium",
     desc: "The ultimate solo puzzle. Play as a nature spirit defending your island from colonizers. Unique powers, deep strategy, and every game is a brain-burning challenge.",
-    why: "The most respected solo game on BGG (8.5 rating). Not for beginners, but unmatched depth." }
+    why: "The most respected solo game on BGG (8.5 rating). Not for beginners, but unmatched depth." },
+
+  // === DECK-BUILDING (added 2026-12-24) ===
+  { slug: "the-quest-for-el-dorado", name: "The Quest for El Dorado", category: "family", players: "2-4", playtime: 45, age: 10, rating: 7.6, complexity: 1.9, price: 39.99, asin: "B0BPML8599", images: ["/images/the-quest-for-el-dorado.jpg"], tag: "best-seller",
+    desc: "A race through jungle, river and desert where your deck is your movement. Play cards with matching terrain symbols to push your explorer toward El Dorado, and delete weak cards at base camps. Reiner Knizia's family-weight deck builder.",
+    why: "The easiest deck builder to teach a whole family. The board does the explaining, and the race gives every turn a point." },
+  { slug: "hero-realms", name: "Hero Realms", category: "card-games", players: "2-4", playtime: 25, age: 12, rating: 7.5, complexity: 1.9, price: 23.25, asin: "B01JEN17W8", images: ["/images/hero-realms.jpg"], tag: "budget",
+    desc: "The fantasy follow-up to Star Realms. Start with 50 health and a 10-card deck, buy champions and spells from a 5-card market, and attack until one player is left standing. 144 cards, 20 to 30 minutes.",
+    why: "Same one-sentence turn as Star Realms, but built for 2 to 4 players and it costs under $25." },
+  { slug: "clank-catacombs", name: "Clank! Catacombs", category: "strategy", players: "2-4", playtime: 90, age: 13, rating: 8.2, complexity: 2.5, price: 60.0, asin: "B0B4V3LST6", images: ["/images/clank-catacombs.jpg"], tag: "premium",
+    desc: "A standalone Clank! adventure with a dungeon you build as you explore. Deck-build your way through tile-laying catacombs, grab treasure, and escape before the dragon's Clank bag kills you. 183 cards, 45 to 90 minutes.",
+    why: "The most thematic deck builder here, and the one that turns the mechanic into a chase. Best as a third game, not a first." }
 ];
 
 // --- Image safety (added Oct 5): only keep image paths whose file actually exists.
