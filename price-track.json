@@ -1,19 +1,19 @@
 {
- "day": 3,
+ "day": 4,
  "cycle": 15,
- "last_updated": "2026-12-24",
+ "last_updated": "2026-12-25",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 4,
+  "day": 5,
   "cycle": 15,
   "games": [
-   "kingdomino",
-   "lost-cities",
-   "love-letter",
-   "mysterium",
-   "patchwork"
+   "pandemic",
+   "quake",
+   "sequence",
+   "skull-king",
+   "spirit-island"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 4,
+   "cycle": 15,
+   "date": "2026-12-25",
+   "games": [
+    {
+     "slug": "kingdomino",
+     "name": "Kingdomino",
+     "old_price": 19.95,
+     "new_price": 19.95,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B01N3A4070 (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $19.95, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $19.95 -> +0.00% -> no edit. Sixth consecutive exact block; old no-featured-offer flag stays CLEARED, row stable."
+    },
+    {
+     "slug": "lost-cities",
+     "name": "Lost Cities",
+     "old_price": 20.38,
+     "new_price": 20.38,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07KLWPHFF (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $19.95, In Stock, no ship block, no non-US delivery target, promo_price false. -2.11% vs stored $20.38 -> under the 10% line -> no edit. Fourth consecutive clean block at $19.95 since the two not-in-stock reads were cleared on 12/11; standing normalize $20.38 -> $19.95 applies only on the next edit that touches this row."
+    },
+    {
+     "slug": "love-letter",
+     "name": "Love Letter",
+     "old_price": 15.99,
+     "new_price": 15.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0F2J8DVHH (4.8 stars, 449 ratings, brand lp_asin -> asin_confirmed TRUE): firecrawl served a NON-US delivery render whose buybox blob parsed to an absurd $294,919.91 (delivery_non_us TRUE, flagged EDIT) - invalid, discarded, and the script's internal jina retry came back empty. Independent x-no-cache jina probe with ?th=1 (24,988 chars, 'Delivering to The Dalles 97058' = real US egress, Title 'Amazon.com: Love Letter Card Game (2025 Refresh) | Deduction & Player Elimination Strategy Game...'): desktop_buybox_group_1 displayPrice $15.99 / priceAmount 15.99 with a real offerListingId, In Stock, ZERO 'Typical price', ZERO 'Limited time deal', ZERO countdown tokens, ZERO percent-savings line, ZERO 'List Price', ZERO coupon. Exact match vs stored $15.99 -> +0.00% -> no edit. The Black Friday $10.99 promo stays fully unwound; row stable at list."
+    },
+    {
+     "slug": "mysterium",
+     "name": "Mysterium",
+     "old_price": 42.47,
+     "new_price": 42.47,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0F4YNPYQM (4.3 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $42.49, In Stock, no ship block, no non-US delivery target, promo_price false. +0.05% vs stored $42.47 -> under the 10% line -> no edit. Second consecutive read in the $42.47-42.49 band since the 12/18 edit (48.32 -> 42.47), so that drop is confirmed as the regular 15-percent-off-$49.99-list level and the 48.32 bump is fully reversed."
+    },
+    {
+     "slug": "patchwork",
+     "name": "Patchwork",
+     "old_price": 29.85,
+     "new_price": 29.85,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0FPXTLZ21 (4.7 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $29.99, In Stock, no ship block, no non-US delivery target, promo_price false. +0.47% vs the odd stored $29.85 -> under the 10% line -> no edit. Fifth consecutive block pricing at $29.99 against stored $29.85, so the divergence is chronic and harmless; normalize $29.85 -> $29.99 only on the next edit that touches this row."
+    }
+   ],
+   "note": "Cycle 15 day 4 (taken 2026-12-25 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; git status verified clean at HEAD 974783f (Auto-backup 2026-12-25 05:00:04) before and after the fetches. HEADLINE: pure hold block, all five rows within 2.2% of stored. KINGDOMINO B01N3A4070 $19.95 exact (6th consecutive exact block, no-featured-offer flag stays cleared). LOST CITIES B07KLWPHFF $19.95 = -2.11% (4th clean block at that level, standing normalize 20.38 -> 19.95 on next edit). MYSTERIUM B0F4YNPYQM $42.49 = +0.05% (2nd read in the 42.47-42.49 band, confirming the 12/18 48.32 -> 42.47 drop as the regular 15-percent-off-list level; the 48.32 was the transient bump). PATCHWORK B0FPXTLZ21 $29.99 = +0.47% (5th consecutive chronic read vs odd stored 29.85; normalize only on next edit). PROBLEM ROW: LOVE LETTER B0F2J8DVHH - firecrawl returned a non-US delivery render (delivery_non_us TRUE) whose buybox blob parsed to an absurd $294,919.91 and was flagged EDIT by the script; that price is nonsense from a foreign/decimal-corrupted offer, so it was discarded, and the script's internal jina retry came back empty. An independent x-no-cache US-egress jina probe (The Dalles 97058, 24,988 chars, lp_asin confirmed, Title 'Love Letter Card Game (2025 Refresh)') read the clean desktop_buybox_group_1 at $15.99 with a real offerListingId, In Stock, zero Typical price, zero badge, zero countdown, zero savings line, zero List Price, zero coupon - exact match to stored $15.99 -> no edit, row confirmed, BF promo still unwound. SYSTEM NOTE: firecrawl's only price this run was that bad love-letter render; the other four priced reads came from the jina route with the per-ASIN timeout wrapper; all four returned asin_confirmed true (brand_lp x4), In Stock, ship_block false, delivery_non_us false, promo_price false. Zero fetch hangs, no dead-ASIN stalls, no rate-limit retries needed. CARRY-FORWARD FLAGS unchanged: castle-combo B0DHWGS11S buybox-less (re-ASIN or non-Amazon buy link), under-falling-skies B08HGS1QYT unverified (buy-link decision overdue), sprawlopolis B0DP3H8S4N third-party 3x-list offer (buy-link decision), azul primary B0719HFT6H dead (repoint to B077MZ2MPW), cascadia primary B08ZLBJ45S dead (repoint to B093H8RGXX), herd-mentality B093HBBMPT new Limited-time-deal window $19.98 held at $24.99 (re-read cycle 16 day 3, 2026-12-31), horrified B07QQHTD4Q stock/lead-time check due same day (cycle 16 day 3)."
+  },
   {
    "day": 3,
    "cycle": 15,
@@ -1651,7 +1699,8 @@
   "under-falling-skies B08HGS1QYT: unverified 8+ cycles, re-read on day 7 of cycle 13; if still unavailable move to a non-Amazon buy link",
   "castle-combo B0DHWGS11S: currently no featured offer, recheck next cycle, re-ASIN or drop the Amazon link if it persists",
   "azul B077MZ2MPW: needs a render carrying BOTH lp_asin and a buybox before any price is trusted; repoint data.mjs off dead B0719HFT6H on the next edit",
-  "herd-mentality B093HBBMPT: Holiday deal ends 2026-12-19 07:55 UTC, re-read after that before deciding the regular price",
-  "cascadia B093H8RGXX: standing normalize 39.99 -> 37.05 only on the next edit that touches the row; repoint off dead B08ZLBJ45S"
+  "herd-mentality B093HBBMPT: 12/24 render showed a NEW 'Limited time deal' window at $19.98 off 'Typical price: $24.99' (old Holiday deal ended 12/19); stored $24.99 held, re-read cycle 16 day 3 (2026-12-31), edit trigger $22.49 or below",
+  "cascadia B093H8RGXX: standing normalize 39.99 -> 37.05 only on the next edit that touches the row; repoint off dead B08ZLBJ45S",
+  "horrified B07QQHTD4Q: 12/24 edit wrote $39.99 off a clean badge-free US render but with a long 'FREE delivery January 8 - 19' estimate and no literal 'In Stock'; check stock/lead time on cycle 16 day 3 (2026-12-31)"
  ]
 }
