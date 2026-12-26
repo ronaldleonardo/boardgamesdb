@@ -1,19 +1,19 @@
 {
- "day": 4,
+ "day": 5,
  "cycle": 15,
- "last_updated": "2026-12-25",
+ "last_updated": "2026-12-26",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 5,
+  "day": 6,
   "cycle": 15,
   "games": [
-   "pandemic",
-   "quake",
-   "sequence",
-   "skull-king",
-   "spirit-island"
+   "splendor",
+   "sprawlopolis",
+   "star-realms",
+   "sushi-go",
+   "the-crew"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 5,
+   "cycle": 15,
+   "date": "2026-12-26",
+   "games": [
+    {
+     "slug": "pandemic",
+     "name": "Pandemic",
+     "old_price": 39.99,
+     "new_price": 39.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B00A2HD40E (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $39.99, In Stock, no ship block, promo_price false. Exact match vs stored $39.99 -> +0.00% -> no edit. Second consecutive read at $39.99 since the 12/19 edit (35.56 -> 39.99), so that raise is holding as the regular 20-percent-off-$49.99-list level."
+    },
+    {
+     "slug": "quake",
+     "name": "Quacks Board Game",
+     "old_price": 39.4,
+     "new_price": 39.4,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0F4SRMRG9 (4.6 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $39.99, In Stock, no ship block, promo_price false. +1.50% vs the odd stored $39.40 -> under 10% -> no edit. 12th consecutive cycle reading $39.99 against stored $39.40, so the divergence is chronic and will never trip the rule; standing normalize $39.40 -> $39.99 applies only on the next edit that touches this row."
+    },
+    {
+     "slug": "sequence",
+     "name": "Sequence",
+     "old_price": 14.97,
+     "new_price": 14.97,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B00000IVAK (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $14.97, In Stock, no ship block, promo_price false. Exact match vs stored $14.97 -> +0.00% -> no edit. Seventh consecutive exact block at $14.97, row stable."
+    },
+    {
+     "slug": "skull-king",
+     "name": "Skull King",
+     "old_price": 19.99,
+     "new_price": 19.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B00CK1EJG8 (4.9 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $19.99, In Stock, no ship block, promo_price false. Exact match vs stored $19.99 -> +0.00% -> no edit. Fourth consecutive exact block since the Black Friday $15.99 promo fully unwound; regular price confirmed four cycles running."
+    },
+    {
+     "slug": "spirit-island",
+     "name": "Spirit Island",
+     "old_price": 57.33,
+     "new_price": 57.33,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B01MUHP51S (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $57.33, In Stock, no ship block, promo_price false. Exact match vs stored $57.33 -> +0.00% -> no edit. First read since the 12/19 edit (44.99 -> 57.33) and it confirms $57.33 to the cent, so the 57.33 is a settled level and the long-standing 44.99 is fully gone."
+    }
+   ],
+   "note": "Cycle 15 day 5 (taken 2026-12-26 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; working tree clean at HEAD 54e06b5 before the fetches. HEADLINE: pure hold block, all five rows within 1.5% of stored. SPIRIT ISLAND B01MUHP51S $57.33 exact, first re-read after the 12/19 raise from 44.99 -> 57.33, so that jump is confirmed settled. PANDEMIC B00A2HD40E $39.99 exact, second read since the same-day 12/19 raise from 35.56 -> 39.99, level holding. SEQUENCE B00000IVAK $14.97 exact (7th straight), SKULL KING B00CK1EJG8 $19.99 exact (4th straight, BF $15.99 promo stays unwound). QUAKE B0F4SRMRG9 $39.99 = +1.50% vs odd stored $39.40 (12th consecutive chronic read, standing normalize 39.40 -> 39.99 only on next edit that touches the row). SYSTEM NOTE: all five priced reads came from the jina route with the per-ASIN timeout wrapper (firecrawl yielded nothing usable this run); all five returned asin_confirmed true (brand_lp x5), In Stock, ship_block false, promo_price false, zero fetch failures, no rate-limit retries, whole block finished well inside the window. CARRY-FORWARD FLAGS unchanged: castle-combo B0DHWGS11S buybox-less (re-ASIN or non-Amazon buy link), under-falling-skies B08HGS1QYT unverified (buy-link decision overdue), sprawlopolis B0DP3H8S4N third-party $39.95 lone offer (Button Shy direct or different ASIN), azul B0719HFT6H -> repoint to B077MZ2MPW, cascadia B08ZLBJ45S -> repoint to B093H8RGXX, love-letter non-US bogus render discarded (row confirmed 15.99). Next block: cycle 15 day 6 on 2026-12-27 - splendor, sprawlopolis, star-realms, sushi-go, the-crew."
+  },
   {
    "day": 4,
    "cycle": 15,
