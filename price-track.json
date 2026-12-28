@@ -1,20 +1,19 @@
 {
- "day": 6,
+ "day": 7,
  "cycle": 15,
- "last_updated": "2026-12-27",
+ "last_updated": "2026-12-28",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 7,
-  "cycle": 15,
+  "day": 1,
+  "cycle": 16,
   "games": [
-   "ticket-to-ride",
-   "under-falling-skies",
-   "uno",
-   "wavelength",
-   "wingspan",
-   "wingspan-solo"
+   "7-wonders-duel",
+   "azul",
+   "blank-slate",
+   "cascadia",
+   "castle-combo"
   ]
  },
  "schedule": {
@@ -70,6 +69,62 @@
   ]
  },
  "log": [
+  {
+   "day": 7,
+   "cycle": 15,
+   "date": "2026-12-28",
+   "games": [
+    {
+     "slug": "ticket-to-ride",
+     "name": "Ticket to Ride (2025 Refresh)",
+     "old_price": 39.99,
+     "new_price": 39.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0F8PKN4B7 (4.8 stars, 1,069 ratings, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $39.99, buybox_option NEW, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $39.99 -> +0.00% -> no edit. This is the 12/21 WATCH item resolved: the timeboxed offer that read $31.99 with 'Typical price: $39.99' and a 20 percent savings line has ENDED, and the buybox is back at the stored $39.99 list level with no badge and no Typical-price wrapper. Nothing was ever written off the deal, so the row needed no correction; promo unwound, watch cleared. Independent x-no-cache jina probe of the same ASIN with ?th=1 (195,290 bytes, 'Delivering to The Dalles 97058' = real US egress, Title 'Amazon.com: Asmodee Ticket to Ride Family Strategy Board Game, 2-5 Players, Ages 8+...', lp_asin=B0F8PKN4B7): desktop_buybox_group_1 displayPrice $39.99 / priceAmount 39.99 with a real offerListingId and buyingOptionType NEW, 'In Stock' x4, ZERO 'Typical price', ZERO 'List Price', ZERO percent-savings line, ZERO coupon. The two 'Limited time deal' tokens in the render belong to recommendation carousel rows (e.g. pd_rd_i=B08J8BQN82, Amazon Basics), not this listing, so the buybox carries no badge. Confirms the promo fully unwound and $39.99 is the plain street price."
+    },
+    {
+     "slug": "under-falling-skies",
+     "name": "Under Falling Skies",
+     "old_price": 29.99,
+     "new_price": 29.99,
+     "changed": false,
+     "source": "UNVERIFIED, NO FEATURED OFFER, 11th consecutive buybox-less cycle. Amazon /gp/aw/d/B08HGS1QYT: pricing pass parsed no price (firecrawl route, not in stock, asin_confirmed TRUE via brand lp_asin), and the script's internal jina retry came back empty. Two independent x-no-cache jina probes (180,683 and 154,168 bytes, both 'Delivering to The Dalles 97058' = real US egress, Title 'Amazon.com: CGE Under Falling Skies Board Game | You command the forces of a city holding off invading aliens...', lp_asin=B08HGS1QYT): ZERO displayPrice, ZERO priceAmount, ZERO offerListingId, 'No featured offers available' x1 and 'Currently unavailable' x2 in each render. The single 'left in stock' hit is a recommendation carousel row for a different ASIN (pd_rd_i=B0BGXPZG4B, 'Only 14 left in stock'), not this listing. Nothing valid to read -> stored $29.99 held, NOT edited, NOT carried forward as confirmed. Buy-link decision (live non-Amazon offer or drop the Amazon link) stays overdue."
+    },
+    {
+     "slug": "uno",
+     "name": "Uno",
+     "old_price": 11.82,
+     "new_price": 11.82,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07P6MZPK3 (brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $11.56, buybox_option NEW, In Stock, no ship block, no non-US delivery target, promo_price false. -2.20% vs stored $11.82 -> under the 10% line -> no edit. Tenth consecutive cycle inside the $11.5-11.8 band on a clean US offer; the 11.82 is a chronic ~26-cent-high stored value, normalize only on the next edit that touches this row (edit trigger $10.64 or below, $13.00 or above)."
+    },
+    {
+     "slug": "wavelength",
+     "name": "Wavelength",
+     "old_price": 32.0,
+     "new_price": 32.0,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07T446163 (4.8 stars, 5,252 ratings, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $34.94, buybox_option NEW, In Stock, no ship block, no non-US delivery target, promo_price false. +9.19% vs stored $32.00 -> 26 cents under the $35.20 trigger -> no edit. Sixth consecutive read at the $34.94 level, so the divergence is chronic; standing normalize $32.00 -> $34.94 applies only on the next edit that touches this row."
+    },
+    {
+     "slug": "wingspan",
+     "name": "Wingspan",
+     "old_price": 55.0,
+     "new_price": 55.0,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07YQ641NQ (4.8 stars, 12,962 ratings, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $55.00, buybox_option NEW, In Stock, no ship block, no non-US delivery target, promo_price false. Exact match vs stored $55.00 -> +0.00% -> no edit. Sixth consecutive exact block, row stable at list."
+    },
+    {
+     "slug": "wingspan-solo",
+     "name": "Wingspan (Solo Mode)",
+     "old_price": 55.0,
+     "new_price": 55.0,
+     "changed": false,
+     "source": "Same product/ASIN as wingspan (B07YQ641NQ) -> $55.00 carried over from the verified wingspan read above. No separate listing, no separate fetch. Keep."
+    }
+   ],
+   "note": "Cycle 15 day 7, FINAL day of cycle 15 (taken 2026-12-28 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; git status verified clean at HEAD 5e775d3 (cycle 15 day 6) before the fetches. HEADLINE: the only open promo watch resolved cleanly. TICKET TO RIDE B0F8PKN4B7 reads $39.99, exactly the stored value: the timeboxed offer logged on cycle 14 day 7 (12/21: $31.99 with 'Typical price: $39.99' and a 20 percent savings line) has ended and the buybox is back at list with zero badge, zero Typical-price wrapper and zero savings line. Because nothing was ever written off that deal, the row needed no correction, so the hold was right. Rest of the block is confirmation: WINGSPAN B07YQ641NQ $55.00 exact (6th straight), WINGSPAN SOLO carried off the same ASIN, UNO B07P6MZPK3 $11.56 = -2.20% (10th cycle in the 11.5-11.8 band, standing normalize 11.82 -> 11.56-ish on next edit), WAVELENGTH B07T446163 $34.94 = +9.19% (6th read at that level, 26 cents under the $35.20 trigger, standing normalize 32.00 -> 34.94 on next edit). PROBLEM ROW: UNDER FALLING SKIES B08HGS1QYT is buybox-less for an 11th consecutive cycle; firecrawl parsed no price and the internal jina retry came back empty, so two independent US-egress probes were run (180,683 and 154,168 bytes, The Dalles 97058, correct CGE PDP with lp_asin) and both show 'No featured offers available' + 'Currently unavailable' with zero price fields (the only 'left in stock' hit belongs to a B0BGXPZG4B carousel row). Stored $29.99 held, nothing invented, nothing carried forward as confirmed; the buy-link decision (live non-Amazon offer or drop the Amazon link) stays overdue. SYSTEM NOTE: firecrawl returned a no-price render on under-falling-skies only; the other four priced reads came from the jina route with the per-ASIN timeout wrapper, all four asin_confirmed true (brand_lp x4), In Stock, ship_block false, delivery_non_us false, promo_price false. Zero fetch failures, no dead-ASIN stalls, no rate-limit retries needed. CARRY-FORWARD FLAGS unchanged: sprawlopolis B0DP3H8S4N third-party markup (Button Shy direct or different ASIN), castle-combo B0DHWGS11S buybox-less (re-ASIN or non-Amazon buy link), azul B0719HFT6H -> repoint to B077MZ2MPW, cascadia B08ZLBJ45S -> repoint to B093H8RGXX, castle-panic B0B3LGW2KH on WATCH for cycle 16 day 2 (third-party $45.64 buybox while 'New (3) from $34.95' offers stay live, held at $34.95), herd-mentality B093HBBMPT promo watch cycle 16 day 3 (edit trigger $22.49), horrified B07QQHTD4Q stock/lead-time check cycle 16 day 3. Cycle 15 complete: 2 edits (codenames 21.22 -> 24.97 on 12/23, horrified 33.99 -> 39.99 on 12/24), every other row held, and the ticket-to-ride promo hold proved correct. Next block: CYCLE 16 DAY 1 on 2026-12-29 - 7-wonders-duel, azul, blank-slate, cascadia, castle-combo."
+  },
   {
    "day": 6,
    "cycle": 15,
@@ -1589,59 +1644,11 @@
     }
    ],
    "note": "Cycle 11 day 4 (Black Friday itself). 0 price changes -> data.mjs was NOT edited -> `git status --porcelain` verified empty, NO astro build and NO systemctl restart this run. HEADLINE: both readings that crossed the 10% line are Black Friday event promos and both were correctly HELD. love-letter B0F2J8DVHH read $10.99 (-15.40% vs stored $12.99) with a 'Black Friday Deal' badge + NO_OF_HOURS/NO_OF_MINUTES/NO_OF_SECONDS countdown on the PDP's own offer and '31 percent savings' off a $15.99 list. mysterium B0F4YNPYQM read $39.99 (-16.67% vs stored $47.99) with the same badge/countdown and '20 percent savings' off a $49.99 list - exactly a 20%-off-list event price, and stored $47.99 already sits $2 under that list, so nothing needs a post-event decision beyond watching. Both audits came from independent x-no-cache jina renders (44,680 / 48,273 chars) fetched separately from the Firecrawl pricing pass, and both showed the badge on the PDP's own offer rather than in a related-item carousel. LOST-CITIES FLAG: B07KLWPHFF priced fine at $20.98 (+2.94% vs the $20.38 written on cycle 10 day 4, comfortably under the line) but the render tripped '[WARN not in stock]', the same warning it showed on cycle 10 day 4 - the featured offer was present (buybox_json) so it is most likely 'only N left', but recheck next cycle and treat it as a stock problem if it persists another two. Clean: kingdomino $19.95 (-0.20%, asin_confirmed true, In Stock). Within band: patchwork $29.30 (-1.84%, asin_confirmed false, no edit due). The event has been promo-heavy since Nov 19 and today is the peak, so the remaining blocks will likely keep showing event prices; the hold policy keeps data.mjs at regular street prices through it. Carry-forward flags: under-falling-skies B08HGS1QYT unverified 6 cycles running (day 7 - decide buy-link), sprawlopolis B0DP3H8S4N unbuyable 8 cycles (day 6 - re-ASIN), azul B0719HFT6H -> B077MZ2MPW and cascadia B08ZLBJ45S -> B093H8RGXX repoints open (day 1), final-girl stock warning (day 2), quake normalize $39.40 -> $39.99 (day 5), just-one normalize $24.00 -> $24.99 (day 3), catan post-event decision (stored $39.99 vs $49.99 list, day 2), herd-mentality $24.99 held vs 30% promo (day 3)."
-  },
-  {
-   "day": 3,
-   "cycle": 11,
-   "date": "2026-11-26",
-   "games": [
-    {
-     "slug": "fox-in-the-forest",
-     "name": "Fox in the Forest",
-     "old_price": 15.99,
-     "new_price": 14.99,
-     "changed": false,
-     "source": "Amazon /gp/aw/d/B06XP7ZDH1 (lp_asin confirmed, 4.6 stars): FIRST Firecrawl attempt, buybox $14.99 (buybox_json), In Stock, no ship block. -6.25% vs stored $15.99 -> under 10% -> keep, no edit. The cycle 10 day 3 'Limited time deal' promo at $11.19 (30% off a $15.99 list) has expired and the price is back to a near-list street price, which confirms that reading was indeed a timeboxed promo and the hold was correct."
-    },
-    {
-     "slug": "herd-mentality",
-     "name": "Herd Mentality",
-     "old_price": 24.99,
-     "new_price": 17.49,
-     "changed": false,
-     "source": "PROMO, NO EDIT. Amazon /gp/aw/d/B093HBBMPT (lp_asin confirmed, 4.7 stars, 10K+ bought in past month): FIRST Firecrawl attempt, buybox $17.49 (buybox_json), In Stock x8, no ship block. -30.01% vs stored $24.99 would trip the 10% rule, BUT an independent x-no-cache jina render (203,917 chars, lp_asin true) shows the main PDP offer carrying a 'Black Friday Deal' badge with NO_OF_HOURS/NO_OF_MINUTES/NO_OF_SECONDS countdown placeholders, the price line '$17.49 with 30 percent savings -30%', a 'Typical price: $24.99' (exactly the stored value) and a 'Deal ends' field, plus the Product Summary 'One-time purchase: $17.49  30% Savings' -> timeboxed event promo, so per policy no edit; stored $24.99 held. Recorded Typical price $24.99."
-    },
-    {
-     "slug": "horrified",
-     "name": "Horrified",
-     "old_price": 44.89,
-     "new_price": 33.99,
-     "changed": true,
-     "source": "Amazon /gp/aw/d/B07QQHTD4Q (lp_asin confirmed via the Ravensburger Store link, 4.8 stars, 4,253 ratings): Firecrawl mobile render came back degraded (8,144 chars, only 'See All Buying Options', no price), so the script's automatic jina retry priced it: buybox $33.99 (buybox_json, desktop_buybox_group_1, offerListingId present, buyingOptionType present), In Stock x4 ('left in stock' x1), FREE delivery, no ship block. -24.28% vs stored $44.89 -> ABOVE 10% -> data.mjs EDITED 44.89 -> 33.99. Promo audit before editing, on TWO independent x-no-cache jina renders (174,783 and 167,372 chars, both lp_asin true, both identical price block): the PDP's own offer reads '$33.99 with 15 percent savings -15%' against 'List Price: $39.99' with NO deal badge and NO NO_OF_HOURS/NO_OF_MINUTES/NO_OF_SECONDS countdown anywhere on the listing - all 6 'Black Friday Deal' strings in the render belong to related-item carousels (pd_rd_i=B09FYRVM7X, B0F2GVHLV2, B0H8YNG1QQ, B0BGXPZG4B, B0C1C1STN1), verified by dumping the context around every hit. Control that makes the absence meaningful: the SAME route in the SAME run rendered 'Black Friday Deal' badges + countdown on herd-mentality, jaipur and just-one, so the badge slot is demonstrably captured when present. Discount off list with no badge = real street-price move (same reasoning as castle-panic on cycle 11 day 2) -> edit stands. This also RESOLVES the standing flag that stored $44.89 sat ABOVE the $39.99 List Price: $33.99 is now below list, so no post-event decision is outstanding for this row."
-    },
-    {
-     "slug": "jaipur",
-     "name": "Jaipur",
-     "old_price": 26.58,
-     "new_price": 20.99,
-     "changed": false,
-     "source": "PROMO, NO EDIT. Amazon /gp/aw/d/B07SRMXRZB (lp_asin confirmed, 4.8 stars, 3,463 ratings): firecrawl failed, jina route, buybox $20.99 (buybox_json, desktop_buybox_group_1, offerListingId present), In Stock, no ship block. -21.03% vs stored $26.58 would trip the 10% rule, BUT an independent x-no-cache jina render (200,502 chars, lp_asin true) shows the main PDP offer carrying a 'Black Friday Deal' badge with countdown placeholders, '$20.99 with 22 percent savings -22%', 'List Price: $26.99', a 'Deal ends' field and 'One-time purchase: $20.99  22% Savings' -> timeboxed event promo, so per policy no edit; stored $26.58 held. Recorded List Price $26.99 (stored is only $0.41 under it, so the post-event normalize is trivial)."
-    },
-    {
-     "slug": "just-one",
-     "name": "Just One (2025 Refresh)",
-     "old_price": 24.0,
-     "new_price": 18.99,
-     "changed": false,
-     "source": "PROMO, NO EDIT. Amazon /gp/aw/d/B0FB6MQ3WB (lp_asin confirmed, 4.6 stars, 2K+ bought in past month): FIRST Firecrawl attempt, buybox $18.99 (buybox_json), In Stock, no ship block. -20.88% vs the odd stored $24.00 would trip the 10% rule, BUT an independent x-no-cache jina render (66,276 chars, lp_asin true) shows the main PDP offer carrying a 'Black Friday Deal' badge with countdown placeholders and '$18.99 with 24 percent savings -24%' against 'Typical price: $24.99' -> timeboxed event promo, so per policy no edit; stored $24.00 held. 6th consecutive cycle reading $24.99 as the reference price, so the standing normalize $24.00 -> $24.99 still applies on the next edit that touches this row (NOT off the $18.99 promo)."
-    }
-   ],
-   "note": "Cycle 11 day 3. 1 price change -> data.mjs WAS edited (horrified $44.89 -> $33.99, -24.28%), so `./node_modules/.bin/astro build` was run (106 pages, 2.70s), dist/ refreshed, boardgamesdb restarted (active) and the change verified live: https://tabletoppicks.com/game/horrified serves $33.99 and $44.89 is gone. HEADLINE: four of the five readings crossed the 10% line and THREE of them are pure Black Friday event promos, correctly HELD - herd-mentality $17.49 (30% off a $24.99 typical price that equals stored, badge + countdown + 'Deal ends'), jaipur $20.99 (22% off $26.99 list, badge + countdown + 'Deal ends'), just-one $18.99 (24% off $24.99 typical, badge + countdown). The fourth, horrified at $33.99 (-24.28% vs $44.89), carries a 15%-off-list savings line but NO badge and NO countdown on two independent renders (all 6 'Black Friday Deal' strings belong to related-item carousels, checked hit by hit), while the same route rendered badges on the other three games in the same blocks, so the absence is real -> treated as a genuine street-price move and edited. That distinction remains the whole judgment of this run: badge + countdown = promo hold; discount off list with no badge = real price. horrified also closes the standing flag from cycle 10 day 3 where stored $44.89 sat above the $39.99 list - the new $33.99 is below list, so nothing is outstanding there. Only sub-threshold move: fox-in-the-forest $14.99 (-6.25% vs $15.99, asin_confirmed true, In Stock), and its arrival back near list is itself the proof that the cycle 10 day 3 $11.19 'Limited time deal' was a promo. SYSTEM NOTE: firecrawl LAN (/v1/scrape on the mobile PDP) served 3 of 5 ASINs on the FIRST attempt (fox-in-the-forest, herd-mentality, just-one) but returned a degraded 8,144-char render for horrified, which the script correctly failed over to jina for; jaipur also came via jina. Black Friday is tomorrow (Nov 27) and the promos here carry 'Deal ends' fields, so expect the next blocks to stay promo-heavy; do not edit off any badge/countdown price. Carry-forward flags (none of the others in today's block): sprawlopolis B0DP3H8S4N unbuyable 8+ cycles -> re-ASIN decision; under-falling-skies B08HGS1QYT no-featured-offer 6 cycles -> open decision item; azul B0719HFT6H -> B077MZ2MPW and cascadia B08ZLBJ45S -> B093H8RGXX repoints still open, due on the next edit that touches those rows. Cycle 11 day 3 of 7 complete; next up is cycle 11 day 4."
   }
  ],
  "watch": [
   "sprawlopolis B0DP3H8S4N: fully unavailable, zero dollars on the page, third consecutive buybox-less cycle; needs a Button Shy direct buy link or a different ASIN (price decision blocked)",
-  "under-falling-skies B08HGS1QYT: unverified 8+ cycles, re-read on day 7 of cycle 13; if still unavailable move to a non-Amazon buy link",
+  "under-falling-skies B08HGS1QYT: unverified/buybox-less 11 consecutive cycles (12/28 US-egress probes: 'No featured offers available' + 'Currently unavailable', zero price fields); stored $29.99 held, needs a live non-Amazon buy link or the Amazon link dropped",
   "castle-combo B0DHWGS11S: currently no featured offer, recheck next cycle, re-ASIN or drop the Amazon link if it persists",
   "azul B077MZ2MPW: needs a render carrying BOTH lp_asin and a buybox before any price is trusted; repoint data.mjs off dead B0719HFT6H on the next edit",
   "herd-mentality B093HBBMPT: 12/24 render showed a NEW 'Limited time deal' window at $19.98 off 'Typical price: $24.99' (old Holiday deal ended 12/19); stored $24.99 held, re-read cycle 16 day 3 (2026-12-31), edit trigger $22.49 or below",
