@@ -1,19 +1,19 @@
 {
- "day": 7,
- "cycle": 15,
- "last_updated": "2026-12-28",
+ "day": 1,
+ "cycle": 16,
+ "last_updated": "2026-12-29",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 1,
+  "day": 2,
   "cycle": 16,
   "games": [
-   "7-wonders-duel",
-   "azul",
-   "blank-slate",
-   "cascadia",
-   "castle-combo"
+   "castle-panic",
+   "catan",
+   "codenames",
+   "final-girl",
+   "forbidden-island"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 1,
+   "cycle": 16,
+   "date": "2026-12-29",
+   "games": [
+    {
+     "slug": "7-wonders-duel",
+     "name": "7 Wonders Duel",
+     "old_price": 29.59,
+     "new_price": 29.59,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B014DMSTXK (4.8 stars, asin_confirmed TRUE via final_url): jina route, buybox_json $29.59, In Stock, ship_block false, promo_price false. Exact match vs stored $29.59 -> +0.00% -> no edit. Fourth consecutive read at the $29.59 settled level (cycle 13, 14 and 15 day 1 all read 29.59), row stable; edit trigger stays $26.63 or below / $32.55 or above."
+    },
+    {
+     "slug": "azul",
+     "name": "Azul",
+     "old_price": 31.99,
+     "new_price": 31.99,
+     "changed": false,
+     "source": "Priced off the standing alternate B077MZ2MPW (primary B0719HFT6H NOT re-tested this run, 15th consecutive dead cycle). Script jina route, buybox_json $31.99, In Stock, ship_block false, promo_price false, but asin_confirmed came back FALSE, so an independent x-no-cache jina probe with ?th=1 was run (57,260 chars, Title 'Amazon.com: Azul Mosaic Tile-Placement Strategy Board Game, 2-4 Players, 30-45 Min | for Mosaic Fans...', URL Source .../gp/aw/d/B077MZ2MPW?th=1, ASIN referenced 20x, same Azul PDP): desktop_buybox_group_1 NEW entry displayPrice $31.99 / priceAmount 31.99 with a real offerListingId and buyingOptionType NEW, 'Ships from: Amazon.com / Sold by: Amazon.com', 'FREE delivery January 3 - 4', In Stock, 'List Price: $39.99' with '$31.99 with 20 percent savings', ZERO 'Typical price', ZERO 'Limited time deal', ZERO 'Deal ends'/'Ends in', ZERO NO_OF_HOURS/MINUTES/SECONDS countdown, ZERO coupon. A second blob entry at $29.43 is buyingOptionType USED (Amazon Resale) and is not the buybox. Plain 20-percent-off-list buybox, no badge, no Typical-price wrapper = regular street price. Exact match vs stored $31.99 -> +0.00% -> no edit. FOURTH consecutive exact block off the alternate, and the first with an independent render on the alternate itself. REPOINT FLAG STILL OPEN: data.mjs asin B0719HFT6H -> B077MZ2MPW."
+    },
+    {
+     "slug": "blank-slate",
+     "name": "Blank Slate",
+     "old_price": 24.97,
+     "new_price": 24.97,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07G2VHPRW (4.8 stars, 13,651 ratings, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $22.69, In Stock, ship_block false, promo_price false. -9.13% vs stored $24.97 -> 0.87 points under the 10% line -> NO EDIT. Third consecutive cycle reading exactly $22.69 (cycles 14, 15 and 16 day 1), so the 12/08 raise 22.69 -> 24.97 is confirmed reversed and $22.69 is the regular 9-percent-off-$24.99-list street price. Standing normalize $24.97 -> $22.69 applies only on the next edit that touches this row; edit trigger is $22.47 or below."
+    },
+    {
+     "slug": "cascadia",
+     "name": "Cascadia",
+     "old_price": 39.99,
+     "new_price": 39.99,
+     "changed": false,
+     "source": "Priced off the long-standing alternate B093H8RGXX (primary B08ZLBJ45S NOT re-tested this run, 15th consecutive dead cycle). Jina route, buybox_json $37.05, In Stock, ship_block false, promo_price false, 4.9 stars, 2,359 ratings, brand lp_asin -> asin_confirmed TRUE. -7.35% vs stored $39.99 -> under the 10% line -> no edit. This is the same $37.05 seen on cycles 12 and 13 day 1, which flipped back to $39.99 on cycles 14 and 15: the alternate oscillates between two regular levels ($37.05 vs $39.99) rather than trending, so stored $39.99 is held. Edit triggers from here: $35.99 or below. Repoint B08ZLBJ45S -> B093H8RGXX still open."
+    },
+    {
+     "slug": "castle-combo",
+     "name": "Castle Combo",
+     "old_price": 25.99,
+     "new_price": 25.99,
+     "changed": false,
+     "source": "UNVERIFIED, NO FEATURED OFFER, 5th consecutive buybox-less cycle -> RE-ASIN / BUY-LINK DECISION OVERDUE. Amazon /gp/aw/d/B0DHWGS11S: firecrawl pass parsed NO PRICE and flagged not_in_stock (asin_confirmed TRUE via brand lp_asin, 4.6 stars, right PDP). Independent x-no-cache jina probe with ?th=1 (183,727 chars, 'Delivering to The Dalles 97058' = real US egress, lp_asin present, Title 'Amazon.com: Pandasaurus Games Castle Combo Card Game - Maximize Combos in This Card Placement Strategy Game...'): ZERO displayPrice, ZERO priceAmount, ZERO offerListingId, ZERO buyingOptionType, ZERO 'In Stock', ZERO 'Sold by', ZERO 'List Price', ZERO percent-savings line, and 'Currently unavailable' x2 plus 'No featured offers available' x1. The single 'Limited time deal' hit is a sponsored ad link (aax-us-east-retail-direct.amazon.com) in a recommendation block, not this listing. Nothing valid to read -> stored $25.99 held, NOT edited, NOT carried forward as confirmed. PDP still resolves to the right product, so not a dead ASIN: the open decision is the buy link (re-ASIN or a non-Amazon storefront)."
+    }
+   ],
+   "note": "Cycle 16 day 1 (first block of cycle 16, taken 2026-12-29 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; git status verified clean at HEAD 77ba544 (SEO title commit) before the fetches. HEADLINE: pure hold block, every readable row within 9.2% of stored. 7 WONDERS DUEL B014DMSTXK $29.59 exact (4th straight at the settled level, asin_confirmed via final_url). AZUL off alternate B077MZ2MPW $31.99 exact (4th straight) - the script returned asin_confirmed FALSE so an independent x-no-cache ?th=1 probe was run: same Azul PDP, 57,260 chars, Amazon.com is both shipper and seller, List Price $39.99 with '$31.99 with 20 percent savings', zero Typical price, zero badge, zero countdown, zero coupon, so $31.99 is a plain list-price street level; the $29.43 second blob entry is buyingOptionType USED (Amazon Resale) and was ignored. BLANK SLATE B07G2VHPRW $22.69 = -9.13% for the third consecutive cycle, 0.87 points under the line so nothing written; standing normalize 24.97 -> 22.69, trigger $22.47. CASCADIA off alternate B093H8RGXX $37.05 = -7.35%, the same oscillation between $37.05 and $39.99 seen across cycles 12-15, held, trigger $35.99. PROBLEM ROW: CASTLE COMBO B0DHWGS11S buybox-less for a 5th consecutive cycle; firecrawl parsed no price and flagged not_in_stock, and a 183k-char US-egress probe on the right PDP shows 'Currently unavailable' x2 + 'No featured offers available' with zero price fields (the lone 'Limited time deal' token is a sponsored ad link), so stored $25.99 is held, nothing invented, nothing carried forward as confirmed, and the re-ASIN/buy-link decision is overdue. SYSTEM NOTE: all four priced reads came from the jina route with the per-ASIN timeout wrapper (asin_confirmed true x3: final_url x1, brand_lp x2; asin_confirmed false x1 on the azul alternate, resolved by the independent probe); all four In Stock, ship_block false, promo_price false. Zero fetch failures, no dead-ASIN stalls, no rate-limit retries, whole 5-ASIN block well inside the window. CARRY-FORWARD FLAGS: castle-combo B0DHWGS11S buybox-less 5 cycles (re-ASIN or non-Amazon buy link), under-falling-skies B08HGS1QYT buybox-less 11+ cycles (buy-link decision overdue), sprawlopolis B0DP3H8S4N unverified third-party markup (Button Shy direct or different ASIN), azul B0719HFT6H -> repoint B077MZ2MPW, cascadia B08ZLBJ45S -> repoint B093H8RGXX, castle-panic B0B3LGW2KH on WATCH for cycle 16 day 2 (third-party $45.64 buybox with the $34.95 offers still live on the same PDP). Next block: cycle 16 day 2 on 2026-12-30 - castle-panic (WATCH), catan, codenames, final-girl, forbidden-island."
+  },
   {
    "day": 7,
    "cycle": 15,
