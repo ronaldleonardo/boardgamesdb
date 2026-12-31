@@ -1,19 +1,19 @@
 {
- "day": 1,
+ "day": 2,
  "cycle": 16,
- "last_updated": "2026-12-29",
+ "last_updated": "2026-12-30",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 2,
+  "day": 3,
   "cycle": 16,
   "games": [
-   "castle-panic",
-   "catan",
-   "codenames",
-   "final-girl",
-   "forbidden-island"
+   "fox-in-the-forest",
+   "herd-mentality",
+   "horrified",
+   "jaipur",
+   "just-one"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 2,
+   "cycle": 16,
+   "date": "2026-12-30",
+   "games": [
+    {
+     "slug": "castle-panic",
+     "name": "Castle Panic",
+     "old_price": 34.95,
+     "new_price": 34.95,
+     "changed": false,
+     "source": "THIRD-PARTY BUYBOX MARKUP, NO EDIT, 2nd consecutive cycle (WATCH from 12/23 resolved as still-markup). Amazon /gp/aw/d/B0B3LGW2KH (4.8 stars, 464 ratings, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $42.29, buybox_option NEW, In Stock, ship_block false, promo_price false. +21.00% vs stored $34.95 -> script said EDIT, so an independent x-no-cache jina probe with ?th=1 was run (187,721 chars, 'Delivering to The Dalles 97058' = real US egress, Title 'Amazon.com: Fireside Games Castle Panic 2nd Edition Fantasy Board Game...', lp_asin present + ?th= gallery links): desktop_buybox_group_1 NEW entry displayPrice $42.29 / priceAmount 42.29 with a real offerListingId, In Stock x9 ('Only N left in stock' x1), Add to Cart / Buy Now present, and the buybox seller line is 'Sold by BrightStarWholesale and ships from Amazon Fulfillment' (third-party FBA, NOT Amazon.com). ZERO 'Typical price', ZERO 'List Price', ZERO 'Limited time deal', ZERO 'Deal ends'/'Ends in', ZERO NO_OF_HOURS/NO_OF_MINUTES/NO_OF_SECONDS countdown, ZERO coupon on this listing; the two '$26.24 with 12 percent savings' / '$105.98 with 12 percent savings' lines and both 'Limited time deal' tokens belong to recommendation/ad rows (pd_rd_i=B08J8BQN82 Amazon Basics, aax-us-east-retail-direct.amazon.com), not this buybox. Decisive: the SAME PDP's 'Other sellers on Amazon' block reads 'New (3) from $34.95 ... FREE Shipping on orders over $35.00 shipped by Amazon' - the $34.95 level this row stores is still live on the listing with Amazon fulfilment. Sequence: 12/23 $45.64 -> today $42.29 (down $3.35) still ~21% over the live $34.95 new offers, i.e. a lone third-party markup, not the regular street price. Stored $34.95 HELD, nothing written. WATCH CONTINUES into cycle 17 day 2: if the $34.95 new offers disappear and BrightStar keeps the buybox, revisit; edit trigger stays $38.45 up / $31.46 down."
+    },
+    {
+     "slug": "catan",
+     "name": "Catan (6th Edition)",
+     "old_price": 34.98,
+     "new_price": 34.98,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0DYK1ZH2D (4.7 stars, 1,977 ratings, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $34.98, buybox_option NEW, In Stock, ship_block false, promo_price false. Exact match vs stored $34.98 -> +0.00% -> no edit. Fifth consecutive read at the $34.98 settlement level (written cycle 12 day 2, 39.99 -> 34.98), row stable."
+    },
+    {
+     "slug": "codenames",
+     "name": "Codenames",
+     "old_price": 24.97,
+     "new_price": 24.97,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0FJMQB63N (4.8 stars, brand lp_asin -> asin_confirmed TRUE): firecrawl pass returned a NON-US delivery render (delivery_non_us TRUE) and the script dropped its price as untrusted, so an independent x-no-cache jina probe with ?th=1 was run (39,703 chars, URL Source .../gp/aw/d/B0FJMQB63N?th=1, Title 'Amazon.com: CGE Codenames Board Game (2nd Edition) | The Top Secret Word Association Party Game...', ?th= gallery links on this ASIN): desktop_buybox_group_1 NEW entry displayPrice $24.97 / priceAmount 24.97 with a real offerListingId, In Stock x4, 'Sold by CGE Czech Games Edition and ships from Amazon Fulfillment' (publisher-direct offer), ZERO 'Typical price', ZERO 'List Price', ZERO 'Limited time deal', ZERO countdown tokens, ZERO percent-savings line, ZERO coupon, no 'New (N) from' cheaper seller row, no 'Currently unavailable' / 'No featured offers'. Exact match vs stored $24.97 -> +0.00% -> no edit. Confirms the 12/23 edit 21.22 -> 24.97 as the plain $24.97 list street level. Caveat: the probe carried no literal 'Delivering to <ZIP>' line, but the render is the correct right-ASIN PDP with a clean buybox, In Stock, publisher-direct seller, and matches stored to the cent."
+    },
+    {
+     "slug": "final-girl",
+     "name": "Final Girl",
+     "old_price": 24.75,
+     "new_price": 24.75,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B09N8R6296 (4.8 stars, 433 ratings, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $24.95, buybox_option NEW, In Stock, ship_block false, promo_price false. +0.81% vs stored $24.75 -> under the 10% line -> no edit. Fourth consecutive healthy block in the 24.94-24.97 band; standing normalize $24.75 -> $24.95 applies only on the next edit that touches this row (trigger $22.28 or below / $27.23 or above)."
+    },
+    {
+     "slug": "forbidden-island",
+     "name": "Forbidden Island",
+     "old_price": 20.99,
+     "new_price": 20.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B003D7F4YY (4.8 stars, 10,528 ratings, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $20.99, buybox_option NEW, In Stock, ship_block false, promo_price false. Exact match vs stored $20.99 -> +0.00% -> no edit. Seventh consecutive healthy-buybox cycle at exactly the stored value, old OOS / no-featured-offer problem stays cleared."
+    }
+   ],
+   "note": "Cycle 16 day 2 (taken 2026-12-30 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; git status verified clean at HEAD 68176c6 (Auto-backup 2026-12-30 05:00:06) before the fetches and again after. HEADLINE: the only EDIT candidate was the marked row, and it resolved the same way as last cycle. CASTLE PANIC B0B3LGW2KH read $42.29 = +21.00% vs stored $34.95 and the script flagged EDIT, but the US-egress probe (The Dalles 97058, 187.7k chars, lp_asin confirmed) shows the buybox seller is third-party FBA 'BrightStarWholesale' while the SAME PDP's 'Other sellers on Amazon' block still lists 'New (3) from $34.95 ... shipped by Amazon' - second consecutive cycle of a lone third-party markup (12/23 $45.64, today $42.29, drifting down but still ~21% over the live new offers), so per policy stored $34.95 is HELD, nothing written, WATCH carried into cycle 17 day 2. CODENAMES B0FJMQB63N: firecrawl returned a non-US delivery render and its price was dropped as untrusted; the US probe read a clean badge-free publisher-direct buybox at $24.97 (offerListingId, In Stock x4, Sold by CGE Czech Games Edition / ships from Amazon Fulfillment, zero Typical price, zero List Price, zero savings line, zero coupon) = exact match to stored, so the 12/23 edit 21.22 -> 24.97 stands confirmed. Rest of block is cent-level confirmation: CATAN B0DYK1ZH2D $34.98 exact (5th straight at the settlement level), FORBIDDEN ISLAND B003D7F4YY $20.99 exact (7th straight healthy buybox), FINAL GIRL B09N8R6296 $24.95 = +0.81% (4th clean read in the 24.94-24.97 band, standing normalize 24.75 -> 24.95 only on the next edit that touches the row, trigger $22.28). SYSTEM NOTE: firecrawl produced no usable price on codenames only (non-US render, price dropped); the other four priced reads came from the jina route with the per-ASIN timeout wrapper, all four asin_confirmed true (brand_lp x4), In Stock, ship_block false, promo_price false, ratings consistent with the rows (castle-panic 4.8/464, catan 4.7/1,977, final-girl 4.8/433, forbidden-island 4.8/10,528). Two independent x-no-cache ?th=1 probes run (castle-panic, codenames). Zero fetch failures, no rate-limit retries needed, whole block well inside the window. CARRY-FORWARD FLAGS unchanged: castle-panic B0B3LGW2KH third-party BrightStar buybox with $34.95 new offers still live (WATCH continues, next look cycle 17 day 2), sprawlopolis B0DP3H8S4N unverified third-party markup (buy-link decision overdue), castle-combo B0DHWGS11S buybox-less (re-ASIN or non-Amazon buy link), under-falling-skies B08HGS1QYT buybox-less (buy-link decision overdue), azul B0719HFT6H -> repoint to B077MZ2MPW, cascadia B08ZLBJ45S -> repoint to B093H8RGXX. NEXT BLOCK (cycle 16 day 3, 2026-12-31): fox-in-the-forest, herd-mentality, horrified, jaipur, just-one. Two items need attention there: HERD MENTALITY B093HBBMPT was under a fresh 'Limited time deal' at $19.98 with Typical price $24.99 on 12/24 (promo held) - re-read to see if that window has ended; HORRIFIED B07QQHTD4Q was raised 33.99 -> 39.99 on 12/24 with a backorder caveat (no literal 'In Stock', 'FREE delivery January 8 - 19'), so check stock/lead time."
+  },
   {
    "day": 1,
    "cycle": 16,
