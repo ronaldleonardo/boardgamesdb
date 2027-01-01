@@ -1,19 +1,19 @@
 {
- "day": 2,
+ "day": 3,
  "cycle": 16,
- "last_updated": "2026-12-30",
+ "last_updated": "2026-12-31",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 3,
+  "day": 4,
   "cycle": 16,
   "games": [
-   "fox-in-the-forest",
-   "herd-mentality",
-   "horrified",
-   "jaipur",
-   "just-one"
+   "kingdomino",
+   "lost-cities",
+   "love-letter",
+   "mysterium",
+   "patchwork"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 3,
+   "cycle": 16,
+   "date": "2026-12-31",
+   "games": [
+    {
+     "slug": "fox-in-the-forest",
+     "name": "Fox in the Forest",
+     "old_price": 15.99,
+     "new_price": 15.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B06XP7ZDH1: script jina route read buybox_json $15.99, buybox_option NEW, In Stock, ship_block false, promo_price false, but asin_confirmed came back FALSE (no brand lp_asin / final_url match), so an independent x-no-cache jina probe with ?th=1 was run (45,968 chars, 'Delivering to The Dalles 97058' = real US egress, Title 'Amazon.com: Renegade Game Studios Fox in the Forest, 2 Player Card Games, Trick-Taking Strategy Game for Adults...', ASIN referenced 14x): desktop_buybox_group_1 NEW entry displayPrice $15.99 / priceAmount 15.99 with a real offerListingId, 'In Stock' x3, 'FREE delivery Thursday, January 7 on orders shipped by Amazon over $35', ZERO 'Typical price', ZERO 'List Price', ZERO 'Limited time deal', ZERO percent-savings line, ZERO countdown tokens, ZERO coupon. Exact match vs stored $15.99 -> +0.00% -> no edit. Fifth consecutive exact block at $15.99, row stable."
+    },
+    {
+     "slug": "herd-mentality",
+     "name": "Herd Mentality",
+     "old_price": 24.99,
+     "new_price": 24.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B093HBBMPT (4.7 stars, 5,198 ratings, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $24.99, buybox_option NEW, In Stock, ship_block false, promo_price false. Exact match vs stored $24.99 -> +0.00% -> no edit. This clears the promo WATCH opened on 12/24 (cycle 15 day 3 at $19.98 with 'Limited time deal' badge + HOURS/MINUTES/SECONDS countdown + 'Typical price: $24.99'): the timeboxed Holiday deal has ENDED and the buybox is back at the stored $24.99 list level with no promo flag, so the hold was correct and nothing was ever written off the deal."
+    },
+    {
+     "slug": "horrified",
+     "name": "Horrified",
+     "old_price": 39.99,
+     "new_price": 39.99,
+     "changed": false,
+     "source": "UNVERIFIED, NO FEATURED OFFER, first buybox-less read. Amazon /gp/aw/d/B07QQHTD4Q: firecrawl pass parsed NO PRICE and flagged delivery_non_us + not_in_stock (asin_confirmed TRUE via brand lp_asin, 4.8 stars, right PDP). Two independent x-no-cache jina probes (plain URL and ?th=1; 189,306 and 189,902 chars, both 'Delivering to The Dalles 97058' = real US egress, Title 'Amazon.com: Ravensburger Horrified Games - Universal Monsters - Strategy Board Game...', ASIN referenced 84x/86x): ZERO displayPrice, ZERO priceAmount, ZERO offerListingId, ZERO buyingOptionType, ZERO 'In Stock', ZERO 'Sold by', ZERO 'List Price', ZERO percent-savings line, and the Price block reads 'No featured offers available' with an 'Other sellers' link in both renders. The lone 'Limited time deal' hit in each render is a sponsored ad link (aax-us-east-retail-direct.amazon.com), not this listing; the two 'Add to Cart' hits sit in an A+ comparison table for other SKUs. Nothing valid to read -> stored $39.99 held, NOT edited, NOT carried forward as confirmed. Context: this row was raised 33.99 -> 39.99 on 12/24 (cycle 15 day 3) with a logged caveat that the render had no literal 'In Stock' and a long 'FREE delivery January 8 - 19' window, so the item was likely backordered and the buybox has now disappeared. PDP still resolves to the right product, so not a dead ASIN: FLAG for a re-ASIN / buy-link decision if the buybox is still empty next cycle."
+    },
+    {
+     "slug": "jaipur",
+     "name": "Jaipur",
+     "old_price": 26.58,
+     "new_price": 26.58,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07SRMXRZB (4.8 stars, 3,473 ratings, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $26.58, buybox_option NEW, In Stock, ship_block false, promo_price false. Exact match vs stored $26.58 -> +0.00% -> no edit. Fifth consecutive exact block, row stable."
+    },
+    {
+     "slug": "just-one",
+     "name": "Just One (2025 Refresh)",
+     "old_price": 24.99,
+     "new_price": 24.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0FB6MQ3WB (4.9 stars, final_url -> asin_confirmed TRUE): jina route, buybox_json $24.99, buybox_option NEW, In Stock, ship_block false, promo_price false. Exact match vs stored $24.99 -> +0.00% -> no edit. Fifth consecutive clean badge-free block at the $24.99 retail, row stable."
+    }
+   ],
+   "note": "Cycle 16 day 3 (taken 2026-12-31 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; git status verified clean at HEAD ed7f317 (Auto-backup 2026-12-31 05:00:06) before the fetches. HEADLINE: four of five rows pin to the stored cent and the fifth lost its buybox. FOX IN THE FOREST B06XP7ZDH1 $15.99 exact - the script flagged asin_confirmed FALSE so an independent US-egress ?th=1 probe was run: right Renegade PDP, real offerListingId, NEW, In Stock x3, zero badge/Typical price/List Price/savings line/coupon, so the 5th straight exact block is confirmed (45.9k chars, The Dalles 97058). HERD MENTALITY B093HBBMPT $24.99 exact and promo_price false: the timeboxed Holiday deal logged on 12/24 ($19.98, Limited time deal badge + countdown + 'Typical price: $24.99') has ENDED, the buybox is back at the stored $24.99 list, so the hold was right (promo watch cleared). JAIPUR B07SRMXRZB $26.58 exact (5th straight), JUST ONE B0FB6MQ3WB $24.99 exact (5th clean block). PROBLEM ROW: HORRIFIED B07QQHTD4Q is buybox-less - firecrawl returned a non-US no-price render flagged not_in_stock, and two independent US-egress jina probes (plain and ?th=1, 189.3k/189.9k chars, The Dalles 97058, correct Ravensburger PDP, brand lp_asin confirmed) both show 'No featured offers available' under Price with zero displayPrice/priceAmount/offerListingId and zero In Stock; the lone 'Limited time deal' token is a sponsored aax link and the 'Add to Cart' hits belong to an A+ comparison table for other SKUs. Stored $39.99 held, nothing invented, nothing carried forward as confirmed. This is the row edited 33.99 -> 39.99 on 12/24, which was logged with a backorder caveat (no literal In Stock, 'FREE delivery January 8 - 19'), so the buybox has now vanished: FLAG for re-ASIN / buy-link decision if still empty next cycle. SYSTEM NOTE: firecrawl served no usable price on horrified only (non-US render, not_in_stock); the other four priced reads came from the jina route with the per-ASIN timeout wrapper, all four In Stock, ship_block false, promo_price false, asin_confirmed true x3 (brand_lp x2, final_url x1) with fox-in-the-forest resolved by the independent probe. Zero fetch failures, no rate-limit retries, whole block well inside the window. CARRY-FORWARD FLAGS unchanged: horrified B07QQHTD4Q buybox-less (new, re-ASIN if persists), castle-combo B0DHWGS11S buybox-less (re-ASIN or non-Amazon buy link), under-falling-skies B08HGS1QYT unverified (buy-link decision overdue), sprawlopolis B0DP3H8S4N unverified third-party markup (Button Shy direct or different ASIN), azul B0719HFT6H -> repoint to B077MZ2MPW, cascadia B08ZLBJ45S -> repoint to B093H8RGXX, castle-panic B0B3LGW2KH on WATCH for cycle 17 day 2 (third-party buybox markup while 'New (3) from $34.95' still live). Next block: cycle 16 day 4 on 2027-01-01 - kingdomino, lost-cities, love-letter, mysterium, patchwork."
+  },
   {
    "day": 2,
    "cycle": 16,
