@@ -1,19 +1,19 @@
 {
- "day": 3,
+ "day": 4,
  "cycle": 16,
- "last_updated": "2026-12-31",
+ "last_updated": "2027-01-01",
  "total_games": 36,
  "games_per_day": 5,
  "pricing_policy": "Track Amazon (Firecrawl LAN /gp/aw/d/<ASIN> mobile PDP, jina /gp/aw/d fallback) REGULAR/typical street price. Ignore timeboxed event promos (Prime Deal price, lightning deals) unless the regular price itself has moved >10% vs stored. A deal badge ON THE MAIN PDP (Early Black Friday Deal / Limited time deal + countdown + 'with N percent savings' off a List Price) means the visible buybox is a PROMO: do NOT edit off it - record the List Price in the log and hold the stored value until the promo ends, then decide the regular price. Update only on >10% move. Require asin_confirmed true. A 'no featured offer' / 'See All Buying Options only' render counts as UNVERIFIED, never as a price.",
  "next": {
-  "day": 4,
+  "day": 5,
   "cycle": 16,
   "games": [
-   "kingdomino",
-   "lost-cities",
-   "love-letter",
-   "mysterium",
-   "patchwork"
+   "pandemic",
+   "quake",
+   "sequence",
+   "skull-king",
+   "spirit-island"
   ]
  },
  "schedule": {
@@ -69,6 +69,54 @@
   ]
  },
  "log": [
+  {
+   "day": 4,
+   "cycle": 16,
+   "date": "2027-01-01",
+   "games": [
+    {
+     "slug": "kingdomino",
+     "name": "Kingdomino",
+     "old_price": 19.95,
+     "new_price": 19.95,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B01N3A4070 (4.8 stars, 5,389 ratings, brand lp_asin -> asin_confirmed TRUE): script firecrawl pass returned a NON-US delivery render with no parsed price (delivery_non_us TRUE, price dropped untrusted) and its internal jina retry came back empty, so an independent x-no-cache jina probe with ?th=1 was run (25,769 bytes, 'Delivering to The Dalles 97058' = real US egress, URL Source .../gp/aw/d/B01N3A4070?th=1, Title 'Amazon.com: Blue Orange Games Kingdomino Award Winning Family Strategy Board Game, 2-4 players'): desktop_buybox_group_1 NEW entry displayPrice $19.95 / priceAmount 19.95 with a real offerListingId and buyingOptionType NEW, 'Ships from Amazon / Sold by Blue Orange USA' (publisher-direct, Amazon fulfilled), 'In Stock', 'FREE delivery Friday, January 8 on orders shipped by Amazon over $35', Amazon's Choice, 2K+ bought in past month, 'List Price: $24.99' with '$19.95 with 20 percent savings'. ZERO 'Typical price', ZERO 'Limited time deal' in the buybox, ZERO countdown tokens, ZERO coupon on this listing. Plain 20-percent-off-list street buybox = regular price. Exact match vs stored $19.95 -> +0.00% -> no edit. Seventh consecutive exact block, old no-featured-offer flag stays cleared."
+    },
+    {
+     "slug": "lost-cities",
+     "name": "Lost Cities",
+     "old_price": 20.38,
+     "new_price": 20.38,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B07KLWPHFF (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $19.95, buybox_option NEW, In Stock, ship_block false, promo_price false. -2.11% vs stored $20.38 -> under the 10% line -> no edit. Fifth consecutive clean block at $19.95; standing normalize $20.38 -> $19.95 applies only on the next edit that touches this row (trigger $18.34 or below)."
+    },
+    {
+     "slug": "love-letter",
+     "name": "Love Letter",
+     "old_price": 15.99,
+     "new_price": 15.99,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0F2J8DVHH (4.8 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $15.99, buybox_option NEW, In Stock, ship_block false, promo_price false. Exact match vs stored $15.99 -> +0.00% -> no edit. The 2025 Refresh list level holds exactly; the Black Friday $10.99 promo stays fully unwound."
+    },
+    {
+     "slug": "mysterium",
+     "name": "Mysterium",
+     "old_price": 42.47,
+     "new_price": 42.47,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0F4YNPYQM (4.4 stars, brand lp_asin -> asin_confirmed TRUE): jina route, buybox_json $42.49, buybox_option NEW, In Stock, ship_block false, promo_price false. +0.05% vs stored $42.47 -> under the 10% line -> no edit. Third consecutive read in the $42.47-42.49 band since the 12/18 edit (48.32 -> 42.47), so that drop is confirmed as the regular 15-percent-off-$49.99-list level."
+    },
+    {
+     "slug": "patchwork",
+     "name": "Patchwork",
+     "old_price": 29.85,
+     "new_price": 29.85,
+     "changed": false,
+     "source": "Amazon /gp/aw/d/B0FPXTLZ21 (4.7 stars, 60 ratings, brand lp_asin=B0FPXTLZ21 -> asin_confirmed TRUE): the script firecrawl pass returned a non-US render with no price, and two independent x-no-cache jina probes (?th=1 and plain) both hit Amazon's 419-byte 'Continue shopping' wall, so after a 90s wait a clean firecrawl re-scrape was taken (171,743 chars, 'Delivering to Newark 19711' = real US egress, lp_asin present): desktop_buybox_group_1 NEW entry displayPrice $29.99 / priceAmount 29.99 with a real offerListingId and buyingOptionType NEW, 'Ships from and sold by Amazon.', 'In Stock', 'FREE delivery January 7 - 10 on orders shipped by Amazon over $35', 'Get it as soon as Thursday, Jan 7'. ZERO 'Typical price', ZERO 'List Price', ZERO percent-savings line, ZERO buybox badge, ZERO countdown, ZERO coupon: all seven 'Limited time deal' tokens and the single 'You pay $14.15 with coupon' hit are sspa/sspa-click recommendation ad links for other ASINs (B0G2RJTMTF, B0GMJQPMSQ, B0DG33P9C3, B0FB599T1L, B0CT8RJKW1, B0D9HM75PP, B0BB4VXV1K), not this listing. +0.47% vs the odd stored $29.85 -> under the 10% line -> no edit. Sixth consecutive block pricing at $29.99 against stored $29.85, chronic divergence; normalize $29.85 -> $29.99 only on the next edit that touches this row."
+    }
+   ],
+   "note": "Cycle 16 day 4 (taken 2027-01-01 06:0x UTC). 0 price changes -> data.mjs was NOT edited -> NO astro build and NO systemctl restart this run; git status verified clean at HEAD 6758f0f (Auto-backup 2027-01-01 05:00:05) before the fetches. HEADLINE: pure hold block, all five rows within 2.2% of stored, two of them needed independent probes because firecrawl served non-US delivery renders. LOST CITIES B07KLWPHFF $19.95 = -2.11% (5th clean block at that level, standing normalize 20.38 -> 19.95 on next edit), LOVE LETTER B0F2J8DVHH $15.99 exact, MYSTERIUM B0F4YNPYQM $42.49 = +0.05% (3rd read in the 42.47-42.49 band, confirming the 12/18 48.32 -> 42.47 drop). KINGDOMINO B01N3A4070: firecrawl gave a non-US render and the script internal jina retry came back empty, so an independent x-no-cache ?th=1 probe was run (25.8k bytes, The Dalles 97058, correct Blue Orange PDP) reading $19.95 with a real offerListingId, Seller Blue Orange USA ships from Amazon, In Stock, List Price $24.99 with 20 percent savings, zero Typical price, zero badge, zero countdown, zero coupon = exact match to stored, 7th straight exact block. PATCHWORK B0FPXTLZ21: firecrawl non-US render, then two jina probes both walled ('Continue shopping', 419 and 414 bytes), a 90s-wait firecrawl re-scrape resolved to Newark 19711 (US) and read $29.99, Ships from and sold by Amazon, In Stock, zero List Price, zero Typical price, zero savings line, zero badge - all seven 'Limited time deal' tokens and the lone coupon hit are sspa ad links for other ASINs, so $29.99 is the plain street price vs stored $29.85 (+0.47%, 6th consecutive chronic read, normalize 29.85 -> 29.99 only on next edit). SYSTEM NOTE: zero fetch failures and no dead-ASIN stalls, but firecrawl returned non-US delivery renders on two of five (kingdomino, patchwork) and jina was in a rate-limit wall for patchwork, costing about 10 extra minutes; nothing was invented and no stored number was carried forward as confirmed. CARRY-FORWARD FLAGS unchanged: horrified B07QQHTD4Q buybox-less (no featured offers, re-ASIN / buy-link decision due), castle-combo B0DHWGS11S buybox-less (re-ASIN or non-Amazon buy link), under-falling-skies B08HGS1QYT unverified (buy-link decision overdue), sprawlopolis B0DP3H8S4N third-party markup (Button Shy direct or different ASIN), azul B0719HFT6H -> repoint to B077MZ2MPW, cascadia B08ZLBJ45S -> repoint to B093H8RGXX, castle-panic B0B3LGW2KH third-party buybox markup watch (held $34.95). Next block: cycle 16 day 5 on 2027-01-02 - pandemic, quake, sequence, skull-king, spirit-island."
+  },
   {
    "day": 3,
    "cycle": 16,
